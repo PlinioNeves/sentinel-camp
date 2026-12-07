@@ -1,0 +1,56 @@
+SENTINEL CAMP — APP PARA CELULAR (v36)
+============================================
+
+ESTA PASTA É O APP. Publique TODOS os arquivos dela juntos, sem renomear nada:
+  index.html              o app
+  manifest.webmanifest    nome, cor e ícones do app
+  sw.js                   faz funcionar sem internet e atualizar sozinho
+  icon-*.png / apple-touch-icon.png / favicon-32.png   ícones
+
+PUBLICAR NO GITHUB PAGES (gratuito)
+1. Crie uma conta em github.com (se ainda não tiver).
+2. Clique em "+" > "New repository". Nome: sentinel-camp. Marque "Public". Clique em "Create repository".
+3. Na página do repositório, clique em "uploading an existing file".
+   Arraste TODOS os arquivos desta pasta (menos este LEIA-ME, se quiser) e clique em "Commit changes".
+4. Vá em Settings > Pages. Em "Branch", escolha "main" e pasta "/ (root)". Clique em "Save".
+5. Aguarde 1 a 2 minutos. O endereço do app será:
+   https://plinioneves.github.io/sentinel-camp/
+
+INSTALAR NO CELULAR
+- Android (Chrome): abra o endereço > aba Histórico > "Instalar app"
+  (ou menu ⋮ > "Instalar app").
+- iPhone (Safari): abra o endereço > botão Compartilhar > "Adicionar à Tela de Início".
+
+ATUALIZAR O APP DEPOIS
+1. No repositório, envie o novo index.html por cima do antigo ("Add file" > "Upload files").
+2. Em sw.js, troque a linha  const VERSAO = 'v36';  pelo número novo (ex.: 'v37').
+Os celulares recebem a versão nova na próxima vez que abrirem o app com internet.
+
+ANTES DE TROCAR PARA O APP INSTALADO
+As visitas salvas na versão antiga (aberta pelo WhatsApp) ficam guardadas só nela.
+Na versão antiga: Histórico > "Exportar backup". No app instalado: Histórico > "Importar backup".
+
+O repositório é público: qualquer pessoa com o endereço vê o app vazio.
+As visitas, textos e fotos ficam só no celular de quem usa — nada vai para a internet.
+
+IMAGENS DO SENTINEL-2 (COPERNICUS) — v29 a v32
+1. No computador, abra browser.dataspace.copernicus.eu, entre na conta e importe o KML da fazenda
+   (pode ser a fazenda inteira; o app separa por talhão).
+2. Escolha a data sem nuvem (Sentinel-2 L2A) e clique no ícone de download (imagem com seta).
+3. Aba "Analítico": Formato TIFF (32-bit float) · Resolução HIGH · WGS 84 (EPSG:4326)
+   Cruas: B03, B04, B05, B08, B8A, B11 e SCL (nuvem).
+4. Baixe o .zip e passe para o celular (WhatsApp, OneDrive, cabo).
+5. No app, aba Mapa: carregue o KML da fazenda e toque em "Sentinel-2 (.zip do Copernicus)".
+   A imagem entra em todos os talhões que ela cobre, com contraste próprio em cada talhão.
+6. Botões de camada: NDVI (vigor), NDRE (vigor com lavoura fechada), Umidade (NDMI) e Falsa cor.
+7. "Sugerir pontos" marca uma zona típica de NDVI baixo (mancha) e uma de NDVI alto (referência).
+   Cada ponto mostra NDVI, NDRE e NDMI no local e, com lavoura estabelecida, uma "pista":
+   vigor e umidade baixos → verificar estresse hídrico; vigor baixo com umidade normal → nutrição,
+   praga, doença ou estande. É pista para checar no campo, não diagnóstico.
+8. "Colocar mapa do talhão no relatório" usa a camada que estiver selecionada.
+9. (v34) Com a banda SCL no download, o app mostra quanto de cada talhão está com nuvem ou sombra.
+   Essas áreas aparecem em cinza e ficam fora do contraste e das sugestões. Acima de 20%: prefira outra data.
+
+SENTINEL CAMP x RELATÓRIO DE CAMPO
+- São dois apps separados no mesmo GitHub. Cada um guarda as suas próprias visitas no celular.
+- Para trazer visitas do Relatório de Campo: lá, Histórico > "Exportar backup"; aqui, Histórico > "Importar backup".
