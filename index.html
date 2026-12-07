@@ -1658,7 +1658,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       <button class="tab" data-tab="history" type="button">Histórico</button>
     </div>
   </div>
-  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26v37</div>
+  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26v38</div>
 
   <!-- FORM SCREEN -->
   <div class="screen" id="screen-form">
@@ -1702,7 +1702,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
         <button type="button" class="mp-btn" id="mpBtnKml">Carregar KML/KMZ</button>
         <select id="mpSelTalhao" class="mp-select"><option value="">— sem talhões —</option></select>
       </div>
-      <input type="file" id="mpInputKml" style="display:none">
+      <input type="file" id="mpInputKml" accept=".kml,.kmz,application/vnd.google-earth.kml+xml,application/vnd.google-earth.kmz,application/xml,text/xml,application/zip,application/octet-stream" style="display:none">
     </div>
 
     <div class="mp-mapwrap">
@@ -1723,8 +1723,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
         <button type="button" class="mp-btn" id="mpBtnNdviKmz">KMZ com coordenadas</button>
       </div>
       <input type="file" id="mpInputNdviImg" accept="image/*" style="display:none">
-      <input type="file" id="mpInputNdviKmz" style="display:none">
-      <input type="file" id="mpInputNdviS2" multiple style="display:none">
+      <input type="file" id="mpInputNdviKmz" accept=".kmz,.kml,.tif,.tiff,application/vnd.google-earth.kmz,application/vnd.google-earth.kml+xml,application/zip,application/octet-stream,image/tiff" style="display:none">
+      <input type="file" id="mpInputNdviS2" multiple accept=".zip,.tif,.tiff,application/zip,application/x-zip-compressed,application/octet-stream,image/tiff" style="display:none">
       <p class="mp-small mp-ajuda" id="mpS2Dica">No Copernicus Browser: Download → Analítico → TIFF (32-bit float), resolução alta, WGS 84, Cruas: B03, B04, B05, B08, B8A, B11 e SCL (a SCL mostra onde há nuvem). Pode baixar a fazenda inteira num .zip só: o app separa por talhão.</p>
       <div id="mpAjuste" class="hidden">
         <p class="mp-small" id="mpAjusteInfo">Ajuste a imagem olhando a borda amarela do talhão.</p>
@@ -3216,7 +3216,7 @@ document.addEventListener('DOMContentLoaded', function(){
         ${renderReportItemsHtml()}
       </div>
       ${renderParecerReportHtml()}
-      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26v37</div>
+      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26v38</div>
     `;
     $('reportContainer').innerHTML = html;
 
@@ -3659,7 +3659,7 @@ document.addEventListener('DOMContentLoaded', function(){
         pdf.addImage(LOGO_MAIS_PROD, 'PNG', pw - margin - footerLogoWMp, footerLogoY, footerLogoWMp, footerLogoH, 'LOGO_MP');
         pdf.setFontSize(7);
         pdf.setTextColor(150, 150, 150);
-        pdf.text('JPSoluçõesIntegradas.12/26v37', pw / 2, ph - 4, {align:'center'});
+        pdf.text('JPSoluçõesIntegradas.12/26v38', pw / 2, ph - 4, {align:'center'});
       }
 
       const d = getFormData();
