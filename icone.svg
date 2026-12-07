@@ -1,16 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" fill="#ffffff"/>
-  <circle cx="256" cy="256" r="196" fill="none" stroke="#263634" stroke-width="11"/>
-  <!-- desenho em traço, no mesmo estilo dos ícones da barra (grade 24x24) -->
-  <g transform="translate(103 115) scale(12)" fill="none" stroke="#263634" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
-    <!-- bloquinho -->
-    <rect x="3" y="4" width="10" height="16" rx="2"/>
-    <path d="M5.8 2.6v3M8 2.6v3M10.2 2.6v3"/>
-    <path d="M5.8 9.5h4.4M5.8 12.5h4.4M5.8 15.5h2.6"/>
-    <!-- plantinha -->
-    <path d="M18.6 21v-7.6"/>
-    <path d="M18.6 17.2c0-2-1.6-3.6-3.6-3.6 0 2 1.6 3.6 3.6 3.6z"/>
-    <path d="M18.6 13.6c0-2.6 2.1-4.6 4.6-4.6 0 2.6-2.1 4.6-4.6 4.6z"/>
-    <path d="M15.6 21h6"/>
+  <rect width="512" height="512" rx="112" fill="#263634"/>
+  <g transform="translate(256 256) scale(1) translate(-256 -256)">
+    <g transform="translate(0 0) skewX(-14) translate(58 0)">
+      <rect x="177" y="236" width="62" height="62" rx="9" fill="#1a9850"/>
+      <rect x="249" y="236" width="62" height="62" rx="9" fill="#a6d96a"/>
+      <rect x="321" y="236" width="62" height="62" rx="9" fill="#fee08b"/>
+      <rect x="177" y="308" width="62" height="62" rx="9" fill="#66bd63"/>
+      <rect x="249" y="308" width="62" height="62" rx="9" fill="#fdae61"/>
+      <rect x="321" y="308" width="62" height="62" rx="9" fill="#d73027"/>
+      <rect x="177" y="380" width="62" height="62" rx="9" fill="#a6d96a"/>
+      <rect x="249" y="380" width="62" height="62" rx="9" fill="#fee08b"/>
+      <rect x="321" y="380" width="62" height="62" rx="9" fill="#66bd63"/>
+    </g>
+    <g fill="none" stroke="#ffffff" stroke-linecap="round">
+      <path d="M364.4 189.5A62 62 0 0 1 320.0 161.8" stroke-width="11" opacity=".95"/>
+      <path d="M363.6 223.6A96 96 0 0 1 289.7 177.4" stroke-width="11" opacity=".55"/>
+    </g>
+    <g transform="translate(372 128) rotate(32) scale(.9)">
+      <rect x="-80" y="-18" width="52" height="36" rx="5" fill="#acc050"/>
+      <rect x="28" y="-18" width="52" height="36" rx="5" fill="#acc050"/>
+      <path d="M-62 -18v36M-45 -18v36M45 -18v36M62 -18v36" stroke="#263634" stroke-width="4"/>
+      <rect x="-30" y="-5" width="60" height="10" fill="#ffffff"/>
+      <rect x="-20" y="-26" width="40" height="52" rx="9" fill="#ffffff"/>
+    </g>
   </g>
 </svg>

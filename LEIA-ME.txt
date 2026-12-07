@@ -1,4 +1,4 @@
-SENTINEL CAMP — APP PARA CELULAR (v36)
+SENTINEL CAMP — APP PARA CELULAR (v37)
 ============================================
 
 ESTA PASTA É O APP. Publique TODOS os arquivos dela juntos, sem renomear nada:
@@ -23,7 +23,7 @@ INSTALAR NO CELULAR
 
 ATUALIZAR O APP DEPOIS
 1. No repositório, envie o novo index.html por cima do antigo ("Add file" > "Upload files").
-2. Em sw.js, troque a linha  const VERSAO = 'v36';  pelo número novo (ex.: 'v37').
+2. Em sw.js, troque a linha  const VERSAO = 'v37';  pelo número novo (ex.: 'v38').
 Os celulares recebem a versão nova na próxima vez que abrirem o app com internet.
 
 ANTES DE TROCAR PARA O APP INSTALADO
