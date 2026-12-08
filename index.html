@@ -1617,7 +1617,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   .mp-auto-cfg label{display:block; margin:4px 0 8px;}
   .mp-auto-cfg input{display:block; width:100%; margin-top:3px; border:1px solid var(--border); border-radius:6px; padding:8px; font-size:14px; background:#fff;}
   .mp-auto-status{margin:2px 0 6px;} .mp-auto-status.ok{color:#3d5a1e; font-weight:700;} .mp-auto-status.ruim{color:#a93226; font-weight:700;}
-  .mp-datas{display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:8px;}
+  .mp-datas{display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:8px; max-height:340px; overflow-y:auto; padding-right:2px;}
   .mp-datas:empty{display:none;}
   .mp-data{border:2px solid var(--border); border-radius:8px; background:#fff; padding:6px 2px; font-size:13px; font-weight:800; color:var(--dark); cursor:pointer; line-height:1.2;}
   .mp-data small{display:block; font-size:10px; font-weight:700; color:#666;}
@@ -1668,7 +1668,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       <button class="tab" data-tab="history" type="button">Histórico</button>
     </div>
   </div>
-  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26v39</div>
+  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26v40</div>
 
   <!-- FORM SCREEN -->
   <div class="screen" id="screen-form">
@@ -3235,7 +3235,7 @@ document.addEventListener('DOMContentLoaded', function(){
         ${renderReportItemsHtml()}
       </div>
       ${renderParecerReportHtml()}
-      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26v39</div>
+      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26v40</div>
     `;
     $('reportContainer').innerHTML = html;
 
@@ -3678,7 +3678,7 @@ document.addEventListener('DOMContentLoaded', function(){
         pdf.addImage(LOGO_MAIS_PROD, 'PNG', pw - margin - footerLogoWMp, footerLogoY, footerLogoWMp, footerLogoH, 'LOGO_MP');
         pdf.setFontSize(7);
         pdf.setTextColor(150, 150, 150);
-        pdf.text('JPSoluçõesIntegradas.12/26v39', pw / 2, ph - 4, {align:'center'});
+        pdf.text('JPSoluçõesIntegradas.12/26v40', pw / 2, ph - 4, {align:'center'});
       }
 
       const d = getFormData();
@@ -4945,12 +4945,12 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     if(!apiPronta()){ $('mpAutoCfg').classList.add('show'); $('mpBtnAutoCfg').classList.add('on'); toast('Configure o intermediário primeiro (endereço e código).', 4000); return; }
     if(!navigator.onLine){ toast('Sem internet. Atualize as imagens na sede ou com 4G.'); return; }
     const bb = bboxFazenda();
-    apiStatus('Procurando imagens dos últimos 45 dias...');
+    apiStatus('Procurando imagens dos últimos 90 dias...');
     $('mpAutoLista').innerHTML = '';
     try{
-      const j = await (await api('/datas?bbox=' + bb.join(',') + '&dias=45')).json();
-      const lista = (j.datas || []).slice(0, 12);
-      if(!lista.length){ apiStatus('Nenhuma imagem nos últimos 45 dias para esta área.', 'ruim'); return; }
+      const j = await (await api('/datas?bbox=' + bb.join(',') + '&dias=90')).json();
+      const lista = (j.datas || []).slice(0, 40);
+      if(!lista.length){ apiStatus('Nenhuma imagem nos últimos 90 dias para esta área.', 'ruim'); return; }
       const melhor = lista.find(x => x.nuvem != null && x.nuvem <= 10);
       $('mpAutoLista').innerHTML = lista.map(x => {
         const [a, m, d] = x.data.split('-');
