@@ -1137,7 +1137,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     display:flex; align-items:center; gap:10px;
   }
   .topbar .logo-img{height:28px; display:block; border-radius:4px; flex-shrink:0;}
-  .topbar .heading{flex:1; min-width:0;}
+  .topbar .heading{flex:1; min-width:0; text-align:center;}
+  .topbar .app-logo{height:84px; width:auto; flex-shrink:0; display:block;}
+  @media (max-width:420px){ .topbar .app-logo{height:72px;} }
   .topbar .eyebrow{
     font-size:10px;
     letter-spacing:.06em;
@@ -1161,6 +1163,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
     border-bottom:3px solid transparent;
   }
   .tab.active{color:var(--green); border-bottom-color:var(--green);}
+  .tabs .tab{padding-left:7px; padding-right:7px; font-size:10.5px;}
+  .tab-add{position:sticky; right:0; flex:0 0 auto; margin:auto 6px auto auto; padding:6px 11px; border-radius:20px; border:1.5px solid var(--green); background:var(--green); color:var(--dark); font-size:10.5px; font-weight:800; text-transform:uppercase; letter-spacing:.03em; white-space:nowrap; cursor:pointer; box-shadow:-10px 0 8px 2px var(--dark);}
+  .tab-add.hidden{display:none;}
+  #screen-talhoes{padding-top:12px;}
 
   .screen{flex:1; padding:12px 12px 110px;}
   .screen.hidden{display:none;}
@@ -1324,8 +1330,16 @@ svg.leaflet-image-layer.leaflet-interactive path {
   #bottombarForm{align-items:center;}
   #bottombarForm .btn{height:48px; padding-top:0; padding-bottom:0;}
   /* Barra inferior: 4 ícones (Salvar · Compartilhar · Foto · Galeria) */
-  #bottombarForm{justify-content:space-around; gap:8px; padding-top:6px; padding-bottom:calc(6px + env(safe-area-inset-bottom));}
+  #bottombarForm{justify-content:space-around; gap:8px; padding-top:6px; padding-bottom:calc(10px + env(safe-area-inset-bottom));}
+  /* aba Visita: botões flutuando sobre a página (sem a faixa branca) */
+  #bottombarForm{background:transparent; border-top:none; pointer-events:none;}
+  #bottombarForm > *{pointer-events:auto;}
+  #bottombarForm .bar-icon{width:48px; height:48px; flex:0 0 48px; box-shadow:0 3px 10px rgba(0,0,0,.28);}
   #screen-form{padding-bottom:76px;}
+  #screen-talhoes{padding-bottom:84px;}
+  .talhoes-resumo{font-size:13px; color:#555; margin:4px 2px 14px; cursor:pointer;}
+  .talhoes-resumo b{color:var(--teal);}
+  #bottombarForm.so-visita #btnFabGaleria, #bottombarForm.so-visita #btnFabFoto{display:none;}
   .bar-icon{
     width:44px; height:44px; border-radius:50%; padding:0; flex:0 0 44px;
     display:flex; align-items:center; justify-content:center; cursor:pointer;
@@ -1385,7 +1399,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   .report-item .cap{font-size:13.5px; line-height:1.45; text-transform:uppercase;}
   .rd-media-wrap{position:relative;}
   .rd-talhao-badge{
-    position:absolute; top:8px; left:8px; max-width:calc(100% - 16px);
+    position:static; display:inline-block; margin-bottom:5px; max-width:100%;
     background:rgba(38,54,52,.82); color:#fff; font-size:10px; font-weight:700;
     padding:4px 9px; border-radius:6px; text-transform:uppercase; letter-spacing:.03em;
     overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
@@ -1422,12 +1436,16 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
   .toast{
     position:fixed; bottom:78px; left:50%; transform:translateX(-50%); background:var(--dark); color:#fff;
-    padding:10px 16px; border-radius:8px; font-size:13px; z-index:40;
+    padding:10px 16px; border-radius:8px; font-size:13px; z-index:3000;
     opacity:0; pointer-events:none; transition:opacity .25s;
   }
   .toast.show{opacity:1;}
 
   .tabs-wrap{position:relative; z-index:19; box-shadow:0 2px 4px rgba(0,0,0,.15);}
+  /* abas Talhões e Imagens: sem o cabeçalho; só as abas e a versão, fixas no topo */
+  body.aba-limpa .topbar{display:none;}
+  body.aba-limpa .topo-fixo{position:sticky; top:0; z-index:30;}
+  body.aba-limpa #mpStatus{display:none;}
   body.pdf-capture-mode .topbar,
   body.pdf-capture-mode .tabs-wrap,
   body.pdf-capture-mode .fab-wrap,
@@ -1451,16 +1469,16 @@ svg.leaflet-image-layer.leaflet-interactive path {
   /* ============================================================
      4) BARRA FLUTUANTE DE FORMATAÇÃO (aparece acima do teclado)
      ============================================================ */
+  /* agora fica no canto de cima, à direita da caixa que está sendo editada (redondos, padrão dos ícones) */
   .rich-float{
-    position:fixed; left:0; right:0; bottom:0; z-index:45;
-    display:flex; gap:10px; padding:8px 14px;
-    background:#fff; border-top:1px solid var(--border); box-shadow:0 -3px 10px rgba(0,0,0,.15);
+    position:absolute; z-index:45; display:flex; gap:6px;
   }
   .rich-float .rf-btn{
-    width:50px; height:44px; padding:0; display:flex; align-items:center; justify-content:center;
-    background:#fff; color:var(--dark); border:1.5px solid var(--dark); border-radius:10px;
-    font-size:17px; cursor:pointer;
+    width:32px; height:32px; padding:0; display:flex; align-items:center; justify-content:center;
+    background:#fff; color:var(--dark); border:1.5px solid var(--dark); border-radius:50%;
+    font-size:14px; cursor:pointer; box-shadow:0 1px 3px rgba(0,0,0,.15);
   }
+  .rich-float .rf-btn svg{width:15px; height:15px;}
   .rich-float .rf-btn.active{ background:var(--green); border-color:var(--green); }  /* formatação ligada */
 
 /* ============================================================
@@ -1542,6 +1560,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   border:1.5px solid var(--fe-linha); background:#fff; color:var(--fe-verde-escuro);
   display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0;
 }
+.fe-baixar{ margin-left:6px; }
 .fe-clear{ font-size:11.5px; font-weight:700; color:var(--fe-terracota); background:none; border:none; padding:4px 6px; cursor:pointer; }
 
 /* ============================================================
@@ -1598,21 +1617,66 @@ svg.leaflet-image-layer.leaflet-interactive path {
   .mp-mapwrap{position:relative; margin-bottom:12px; border-radius:10px; overflow:hidden; box-shadow:0 1px 3px rgba(0,0,0,.15);}
   #mpMap{height:62vh; min-height:320px; background:#3a4643;}
   .mp-fabs{position:absolute; right:10px; bottom:14px; z-index:800; display:flex; flex-direction:column; gap:10px;}
-  .mp-fab{width:48px; height:48px; border-radius:50%; border:none; background:#fff; color:var(--dark); font-size:22px; font-weight:700; box-shadow:0 2px 6px rgba(0,0,0,.35); cursor:pointer;}
-  .mp-fab.on{background:var(--green);}
+  .mp-fab-mini{width:40px !important; height:40px !important; font-size:20px !important; align-self:center;}
+  .mp-fab:disabled{opacity:.5;}
+  .mp-prog{position:absolute; left:50%; top:10px; transform:translateX(-50%); z-index:801; max-width:85%; background:rgba(31,43,41,.92); color:#fff; font-size:12px; font-weight:700; padding:7px 12px; border-radius:14px; text-align:center;}
+  .mp-prog:empty{display:none;}
+  .mp-fab{width:44px; height:44px; border-radius:50%; padding:0; display:flex; align-items:center; justify-content:center; border:1.5px solid var(--dark); background:#fff; color:var(--dark); box-shadow:0 2px 6px rgba(0,0,0,.35); cursor:pointer;}
+  .mp-fab svg{width:21px; height:21px;}
+  .mp-fab:active{background:var(--field-bg);}
+  .mp-fab.on{background:var(--green); color:#fff; border-color:var(--green);}
+  .mp-selo{position:absolute; left:10px; bottom:26px; z-index:800; background:rgba(31,43,41,.9); color:#fff; font-size:13px; font-weight:800; padding:6px 11px; border-radius:16px; box-shadow:0 1px 4px rgba(0,0,0,.3); pointer-events:none;}
+  .mp-selo small{font-weight:600; opacity:.85;}
+  .mp-selo.hidden{display:none;}
+  .mp-fab.hidden{display:none;}
+  .cmp-overlay{position:fixed; inset:0; z-index:2000; background:#1f2b29; display:flex; flex-direction:column;}
+  .cmp-overlay.hidden{display:none;}
+  .cmp-top{display:flex; align-items:center; gap:8px; padding:8px 10px; padding-top:calc(8px + env(safe-area-inset-top)); color:#fff;}
+  .cmp-titulo{flex:1; font-weight:800; font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .cmp-btn{width:38px; height:38px; border-radius:50%; padding:0; display:flex; align-items:center; justify-content:center; background:#fff; color:var(--dark); border:1.5px solid var(--dark); cursor:pointer; flex:0 0 38px;}
+  .cmp-btn svg{width:20px; height:20px;}
+  .cmp-area{flex:1; display:flex; gap:3px; min-height:0; padding-bottom:env(safe-area-inset-bottom);}
+  .cmp-area.lado{flex-direction:row;} .cmp-area.pilha{flex-direction:column;}
+  .cmp-painel{position:relative; flex:1; min-width:0; min-height:0;}
+  .cmp-mapa{position:absolute; inset:0; background:#3a4643;}
+  .cmp-ctrl{position:absolute; left:6px; top:6px; right:6px; z-index:900; display:flex; flex-wrap:wrap; gap:4px; pointer-events:none;}
+  .cmp-ctrl .cmp-sel{pointer-events:auto;}
+  .cmp-sel{max-width:100%; font-size:13px; font-weight:800; padding:6px 8px; border-radius:16px; border:2px solid #ffeb3b; background:rgba(31,43,41,.92); color:#fff;}
+  .cmp-mapa .leaflet-control-zoom{display:none;}
+  .cmp-dica{color:#cfd8d6; font-size:11.5px; padding:0 10px 6px;}
+  .cmp-dica:empty{display:none;}
+  .lagarta-ov{position:fixed; inset:0; z-index:2500; display:flex; align-items:center; justify-content:center; background:rgba(20,28,27,.35); pointer-events:auto;}
+  .lagarta-ov.hidden{display:none;}
+  .lagarta-card{background:#fff; border-radius:16px; padding:14px 16px 12px; box-shadow:0 6px 24px rgba(0,0,0,.35); text-align:center; width:272px;}
+  .lagarta-txt{font-size:13px; font-weight:800; color:var(--dark); margin-top:2px;}
+  .campo-falta{border-color:#c0392b !important; background:#fdecea !important;}
+  .mp-nome-talhao{position:absolute; right:10px; top:10px; z-index:800; max-width:60%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; background:rgba(31,43,41,.9); color:#fff; font-size:13px; font-weight:800; padding:6px 11px; border-radius:16px; box-shadow:0 1px 4px rgba(0,0,0,.3); border:2px solid #ffeb3b;}
+  .mp-nome-talhao.hidden{display:none;}
+  .mp-titulo-data{margin-left:6px; padding:2px 8px; border-radius:10px; background:var(--green); color:var(--dark); font-size:11px; letter-spacing:0; text-transform:none;}
+  .mp-titulo-data:empty{display:none;}
+  .mp-import{background:var(--field-bg); border:1px solid var(--border); border-radius:8px; padding:8px 10px; margin-bottom:8px;}
   .mp-hint{position:absolute; left:50%; top:10px; transform:translateX(-50%); z-index:800; background:var(--dark); color:#fff; font-size:12px; font-weight:700; padding:7px 12px; border-radius:20px;}
-  .mp-hint.hidden, #mpAjuste.hidden, #mpLegenda.hidden, #mpGridAjuste.hidden{display:none;}
+  #mpAjMan.hidden, #mpBtnAjMan.hidden, .mp-hint.hidden, #mpAjuste.hidden, #mpLegenda.hidden, #mpGridAjuste.hidden{display:none;}
   .mp-legbar{height:12px; border-radius:6px; margin-top:4px; background:linear-gradient(90deg,#a50026,#d73027,#f46d43,#fdae61,#fee08b,#ffffbf,#d9ef8b,#a6d96a,#66bd63,#1a9850,#006837);}
   .mp-legtxt{display:flex; justify-content:space-between; font-size:11px; color:#555; margin-top:3px;}
   .mp-legtxt span:first-child, .mp-legtxt span:last-child{font-weight:800; color:var(--dark);}
-  .mp-camadas{display:flex; gap:6px; margin:4px 0 8px;}
-  .mp-camadas button{flex:1; padding:8px 2px; border:2px solid var(--dark); border-radius:8px; background:#fff; color:var(--dark); font-size:12px; font-weight:800; cursor:pointer;}
+  .mp-camadas{display:flex; flex-wrap:wrap; gap:5px; margin:4px 0 8px;}
+  .mp-camadas button{flex:1 0 auto; padding:8px 8px; border:2px solid var(--dark); border-radius:8px; background:#fff; color:var(--dark); font-size:12px; font-weight:800; cursor:pointer; white-space:nowrap;}
   .mp-camadas button.on{background:var(--green); border-color:var(--green);}
   .mp-camadas button:disabled{opacity:.35; cursor:default;}
   #mpLegBarra.hidden{display:none;}
   .mp-nuvem{margin:2px 0 8px; padding:6px 8px; border-radius:6px; font-size:12px; font-weight:800; line-height:1.35;}
   .mp-nuvem.ok{background:#eef4dc; color:#3d5a1e;} .mp-nuvem.aviso{background:#fff6e0; color:#7a5300;} .mp-nuvem.ruim{background:#fdeeec; color:#a93226;}
   .mp-ajuda{display:none;} .mp-ajuda.show{display:block;}
+  .mp-guia{width:100%; background:#f4f8ea; border:1px solid #d6e3b0; border-radius:10px; padding:10px 12px; margin:4px 0 8px; font-size:13px; line-height:1.45; color:#2b3533;}
+  .mp-guia p{margin:0 0 6px;}
+  .mp-guia-tit{font-weight:800; font-size:14px; color:var(--dark);}
+  .mp-guia dl{margin:0 0 6px;}
+  .mp-guia dt{font-weight:800; color:var(--teal); margin-top:6px;}
+  .mp-guia dd{margin:2px 0 0;}
+  .mp-guia-lista{margin:0 0 6px; padding-left:18px;} .mp-guia-lista li{margin-bottom:4px;}
+  .mp-guia-atual{font-size:12px; color:#555; border-top:1px solid #d6e3b0; padding-top:6px;}
+  .mp-guia-atual:empty{display:none;}
   .mp-auto-cfg{background:var(--field-bg); border:1px solid var(--border); border-radius:8px; padding:8px 10px; margin-bottom:8px;}
   .mp-auto-cfg label{display:block; margin:4px 0 8px;}
   .mp-auto-cfg input{display:block; width:100%; margin-top:3px; border:1px solid var(--border); border-radius:6px; padding:8px; font-size:14px; background:#fff;}
@@ -1635,14 +1699,36 @@ svg.leaflet-image-layer.leaflet-interactive path {
   .mp-ponto{border:1px solid var(--border-light); border-left:5px solid #c0392b; border-radius:8px; padding:10px; margin-bottom:8px; background:#fff;}
   .mp-ponto.ref{border-left-color:#2471a3;}
   .mp-ponto.alvo{box-shadow:0 0 0 2px var(--green);}
+  @keyframes mpPisca{0%,100%{box-shadow:0 0 0 2px var(--green);} 50%{box-shadow:0 0 0 5px #ffeb3b;}}
+  .mp-ponto.pisca{animation:mpPisca .6s ease 2;}
   .mp-ponto-top{display:flex; align-items:center; gap:8px; font-size:14px; font-weight:800; color:var(--dark);}
   .mp-ponto-top .dist{margin-left:auto; font-size:12px; font-weight:700; color:var(--teal);}
   .mp-ponto select{border:1px solid var(--border); border-radius:6px; padding:5px; font-size:12px; background:#fff;}
   .mp-ponto textarea{width:100%; margin-top:6px; border:1px solid var(--border); border-radius:6px; padding:6px; font-size:13px; min-height:44px; font-family:inherit;}
-  .mp-acts{display:flex; gap:6px; flex-wrap:wrap; margin-top:6px;}
+  .mp-acts{display:flex; gap:6px; flex-wrap:nowrap; margin-top:6px;}
   .mp-acts button{flex:1; min-width:60px; background:var(--field-bg); border:1px solid var(--border); border-radius:6px; padding:7px 4px; font-size:12px; font-weight:700; color:var(--dark); cursor:pointer;}
-  .mp-acts button.del{color:var(--danger); border-color:#e6b0aa; flex:0 0 auto;}
+  .mp-acts button.del{color:var(--danger); border-color:#e6b0aa;}
+  .mp-acts button{min-width:0 !important;}
+  .mp-ponto-top .dist{margin-left:auto; font-weight:700; color:#555; font-size:12px;}
+  .mp-ponto-top .nome{min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .mp-ponto-top .dist:empty + .mp-ic{margin-left:auto;}
+  .mp-ic{flex:0 0 34px; width:34px; height:34px; border-radius:50%; padding:0; display:flex; align-items:center; justify-content:center; background:#fff; color:var(--dark); border:1.5px solid var(--dark); box-shadow:0 1px 3px rgba(0,0,0,.12); cursor:pointer;}
+  .mp-ic svg{width:17px; height:17px;}
+  .mp-ic:active{background:var(--field-bg);}
+  .mp-ponto textarea{margin-top:8px;}
   .mp-pin{width:26px; height:26px; border-radius:50% 50% 50% 0; transform:rotate(-45deg); border:2px solid #fff; box-shadow:0 1px 4px rgba(0,0,0,.5); display:flex; align-items:center; justify-content:center;}
+  .mp-dist-canto{position:absolute; right:10px; top:50px; z-index:800; background:#1e88e5; color:#fff; font:800 11px Arial,sans-serif; padding:3px 8px; border-radius:12px; border:1.5px solid #fff; box-shadow:0 1px 4px rgba(0,0,0,.3); white-space:nowrap;}
+  .mp-nome-talhao.hidden + .mp-dist-canto{top:10px;}
+  .mp-dist-canto.hidden{display:none;}
+  .mp-gpsseta{width:34px; height:34px; display:flex; align-items:center; justify-content:center; transition:transform .15s linear;}
+  .mp-gpsseta svg{width:30px; height:30px; filter:drop-shadow(0 1px 2px rgba(0,0,0,.5));}
+  .mp-gpsseta .seta{fill:#1e88e5; stroke:#fff; stroke-width:1.6; stroke-linejoin:round;}
+  .mp-gpsseta.certo .seta{fill:#2e9d3a;}
+  .mp-gpsseta .ponto{display:none;}
+  .mp-gpsseta.sem .seta{display:none;} .mp-gpsseta.sem .ponto{display:block;}
+  .mp-pin.alvo{width:36px; height:36px; border:3px solid #ffeb3b; animation:mpPulso 1.4s ease-out infinite;}
+  .mp-pin.alvo span{font-size:15px;}
+  @keyframes mpPulso{0%{box-shadow:0 0 0 0 rgba(255,235,59,.9), 0 1px 4px rgba(0,0,0,.5);} 100%{box-shadow:0 0 0 14px rgba(255,235,59,0), 0 1px 4px rgba(0,0,0,.5);}}
   .mp-pin span{transform:rotate(45deg); color:#fff; font-size:12px; font-weight:800; font-family:Arial,sans-serif;}
   .mp-foto-mk{width:12px; height:12px; background:#fff; border:2px solid var(--teal); border-radius:2px; box-shadow:0 1px 3px rgba(0,0,0,.5);}
   .mp-gpsdot{width:16px; height:16px; background:#1e88e5; border:3px solid #fff; border-radius:50%; box-shadow:0 0 0 2px rgba(30,136,229,.4);}
@@ -1654,21 +1740,26 @@ svg.leaflet-image-layer.leaflet-interactive path {
 <body>
 <div class="app">
   <div class="topbar">
+    <img class="app-logo" src="data:image/png;base64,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" alt="Sentinel Camp">
     <div class="heading">
       <p class="eyebrow" id="statusLine">Rascunho não salvo</p>
       <h1>Sentinel Camp</h1>
     </div>
     <img class="logo-img" id="topbarLogoMp" alt="Mais Produtividade" style="height:84px; border-radius:0; flex-shrink:0;">
   </div>
+  <div class="topo-fixo">
   <div class="tabs-wrap" style="background:var(--dark);">
     <div class="tabs">
       <button class="tab active" data-tab="form" type="button">Visita</button>
-      <button class="tab" data-tab="mapa" type="button">Mapa</button>
+      <button class="tab" data-tab="talhoes" type="button">Talhões</button>
+      <button class="tab" data-tab="mapa" type="button">Imagens</button>
       <button class="tab" data-tab="report" type="button">Relatório</button>
       <button class="tab" data-tab="history" type="button">Histórico</button>
+      <button class="tab-add hidden" id="btnNovoTalhao2" type="button" title="Novo talhão">+ Novo talhão</button>
     </div>
   </div>
-  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26v40</div>
+  <div style="text-align:center; font-size:9px; color:#7c8280; background:var(--dark); padding:3px 0 5px; letter-spacing:.02em;">JPSoluçõesIntegradas.12/26v78</div>
+  </div>
 
   <!-- FORM SCREEN -->
   <div class="screen" id="screen-form">
@@ -1695,17 +1786,21 @@ svg.leaflet-image-layer.leaflet-interactive path {
       <span style="border-bottom:3px solid var(--green); padding-bottom:8px; flex:1;">Talhões</span>
       <button id="btnNovoTalhao" style="background:var(--green); border:1.5px solid var(--green); color:var(--dark); font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.03em; cursor:pointer; padding:7px 14px; border-radius:20px;" type="button">+ Novo talhão</button>
     </div>
-
-    <div id="talhoesList"></div>
+    <p class="talhoes-resumo" id="talhoesResumo"></p>
 
     <input type="file" accept="image/*" capture="environment" id="photoInput">
     <input type="file" accept="image/*" id="photoGalleryInput">
     <input type="file" accept="video/*" capture="environment" id="videoInput">
   </div>
 
+  <!-- TALHÕES SCREEN: todos os talhões da visita (fotos, mapas, formulários) -->
+  <div class="screen hidden" id="screen-talhoes">
+    <div id="talhoesList"></div>
+  </div>
+
   <!-- MAPA SCREEN (NDVI + KML + GPS) -->
   <div class="screen hidden" id="screen-mapa" style="padding-bottom:40px;">
-    <div class="mp-status" id="mpStatus">GPS desligado · toque no botão ◎ do mapa</div>
+    <div class="mp-status" id="mpStatus">GPS desligado · toque no botão de GPS do mapa</div>
 
     <div class="section mp-sec">
       <div class="mp-row">
@@ -1718,24 +1813,33 @@ svg.leaflet-image-layer.leaflet-interactive path {
     <div class="mp-mapwrap">
       <div id="mpMap"></div>
       <div class="mp-fabs">
-        <button type="button" class="mp-fab" id="mpBtnGps" title="Ligar/desligar GPS">◎</button>
-        <button type="button" class="mp-fab" id="mpBtnMarcar" title="Marcar ponto">＋</button>
-        <button type="button" class="mp-fab" id="mpBtnFit" title="Centralizar talhão">⤢</button>
+        <button type="button" class="mp-fab hidden" id="mpBtnDestacar" title="Destacar só o talhão selecionado (esconde o fundo e os vizinhos)" aria-label="Destacar talhão"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" stroke-dasharray="3 3"/><polygon points="8 7 16 8 17 16 9 17" fill="currentColor" fill-opacity=".35"/></svg></button>
+        <button type="button" class="mp-fab hidden" id="mpBtnComparar" title="Comparar duas camadas deste talhão" aria-label="Comparar camadas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="12" y1="4" x2="12" y2="20"/><polyline points="8 10 6 12 8 14"/><polyline points="16 10 18 12 16 14"/></svg></button>
+        <button type="button" class="mp-fab" id="mpBtnBaixar" title="Baixar o mapa para usar sem internet" aria-label="Baixar mapa offline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></button>
+        <button type="button" class="mp-fab" id="mpBtnGps" title="Ligar/desligar GPS" aria-label="GPS"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/></svg></button>
+        <button type="button" class="mp-fab" id="mpBtnMarcar" title="Marcar ponto" aria-label="Marcar ponto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><line x1="12" y1="7" x2="12" y2="13"/><line x1="9" y1="10" x2="15" y2="10"/></svg></button>
+        <button type="button" class="mp-fab" id="mpBtnFit" title="Centralizar no talhão" aria-label="Centralizar no talhão"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V5a1 1 0 0 1 1-1h4"/><path d="M15 4h4a1 1 0 0 1 1 1v4"/><path d="M20 15v4a1 1 0 0 1-1 1h-4"/><path d="M9 20H5a1 1 0 0 1-1-1v-4"/><polygon points="9 9 15.5 8 16 15.5 8 15"/></svg></button>
       </div>
       <div class="mp-hint hidden" id="mpHint">Toque no mapa para marcar o ponto</div>
+      <div class="mp-selo hidden" id="mpSelo"></div>
+      <div class="mp-nome-talhao hidden" id="mpNomeTalhao"></div>
+      <div class="mp-dist-canto hidden" id="mpDistCanto"></div>
+      <div class="mp-prog" id="mpBaixarProg"></div>
     </div>
 
     <div class="section mp-sec">
-      <div class="section-title">Imagem NDVI do talhão</div>
-      <div class="mp-row" style="margin-bottom:6px; align-items:center; flex-wrap:nowrap;"><button type="button" class="mp-btn on" id="mpBtnAuto">Atualizar imagens (Copernicus)</button><button type="button" class="mp-q" id="mpBtnAutoCfg" data-q="mpAutoCfg" title="Configurar a ligação">⚙</button></div>
+      <div class="section-title">Imagem NDVI do talhão <span class="mp-titulo-data" id="mpDataTitulo"></span></div>
+      <div class="mp-row" style="margin-bottom:6px; align-items:center; flex-wrap:nowrap;"><button type="button" class="mp-btn on" id="mpBtnAuto">Atualizar imagens (Copernicus)</button><button type="button" class="mp-q" id="mpBtnAutoCfg" data-q="mpAutoCfg" title="Configurar a ligação">⚙</button><button type="button" class="mp-q" id="mpBtnImport" data-q="mpImport" title="Importar arquivo (zip do Copernicus, print ou KMZ)">📂</button></div>
       <div class="mp-ajuda mp-auto-cfg" id="mpAutoCfg">
-        <label class="mp-small">Endereço do intermediário (Cloudflare)<input type="url" id="mpApiUrl" placeholder="https://sentinel-camp.SEU-NOME.workers.dev" autocomplete="off"></label>
+        <label class="mp-small">Endereço do intermediário (Cloudflare)<input type="url" id="mpApiUrl" placeholder="https://sentinel-camp.plinio-pnn.workers.dev" autocomplete="off"></label>
         <label class="mp-small">Código de acesso<input type="password" id="mpApiCodigo" autocomplete="off"></label>
         <button type="button" class="mp-btn" id="mpApiSalvar" style="width:100%;">Salvar e testar a conexão</button>
         <p class="mp-small">Fica guardado só neste aparelho. A chave do Copernicus fica no intermediário, nunca no app.</p>
       </div>
       <div class="mp-small mp-auto-status" id="mpAutoStatus"></div>
       <div class="mp-datas" id="mpAutoLista"></div>
+      <div class="mp-ajuda mp-import" id="mpImport">
+      <p class="mp-small" style="margin:0 0 6px; font-weight:800;">Importar imagem manualmente</p>
       <div class="mp-row" style="margin-bottom:8px; align-items:center; flex-wrap:nowrap;"><button type="button" class="mp-btn" id="mpBtnNdviS2">Sentinel-2 (.zip do Copernicus — fazenda ou talhão)</button><button type="button" class="mp-q" data-q="mpS2Dica" title="Como baixar">?</button></div>
       <div class="mp-row">
         <button type="button" class="mp-btn" id="mpBtnNdviImg">Print (imagem)</button>
@@ -1744,44 +1848,67 @@ svg.leaflet-image-layer.leaflet-interactive path {
       <input type="file" id="mpInputNdviImg" accept="image/*" style="display:none">
       <input type="file" id="mpInputNdviKmz" accept=".kmz,.kml,.tif,.tiff,application/vnd.google-earth.kmz,application/vnd.google-earth.kml+xml,application/zip,application/octet-stream,image/tiff" style="display:none">
       <input type="file" id="mpInputNdviS2" multiple accept=".zip,.tif,.tiff,application/zip,application/x-zip-compressed,application/octet-stream,image/tiff" style="display:none">
-      <p class="mp-small mp-ajuda" id="mpS2Dica">No Copernicus Browser: Download → Analítico → TIFF (32-bit float), resolução alta, WGS 84, Cruas: B03, B04, B05, B08, B8A, B11 e SCL (a SCL mostra onde há nuvem). Pode baixar a fazenda inteira num .zip só: o app separa por talhão.</p>
+      <p class="mp-small mp-ajuda" id="mpS2Dica">No Copernicus Browser: Download → Analítico → TIFF (32-bit float), resolução alta, WGS 84, Cruas: B02, B03, B04, B05, B08, B8A, B11 e SCL (a SCL mostra onde há nuvem; a B02 dá o True Color). Pode baixar a fazenda inteira num .zip só: o app separa por talhão.</p>
+      </div>
       <div id="mpAjuste" class="hidden">
         <p class="mp-small" id="mpAjusteInfo">Ajuste a imagem olhando a borda amarela do talhão.</p>
         <div id="mpLegenda" class="hidden">
           <div class="mp-nuvem-row"><div class="mp-nuvem" id="mpNuvem"></div><button type="button" class="mp-q" data-q="mpNuvemAjuda" title="Sobre a nuvem">?</button></div><p class="mp-small mp-ajuda" id="mpNuvemAjuda"></p>
-          <div class="mp-camadas-row"><div class="mp-camadas" id="mpCamadas"></div><button type="button" class="mp-q" data-q="mpAjusteInfo" title="Sobre esta imagem">?</button></div>
+          <div class="mp-camadas-row"><div class="mp-camadas" id="mpCamadas"></div><button type="button" class="mp-q" data-q="mpCamadasAjuda" title="O que é cada imagem">?</button></div>
+          <div class="mp-ajuda mp-guia" id="mpCamadasAjuda">
+            <p class="mp-guia-tit">Como ler cada imagem</p>
+            <p class="mp-guia-intro">Todas as camadas vêm do mesmo satélite, o <b>Sentinel-2</b> (passa a cada 5 dias). O que muda é a combinação de bandas usada em cada uma.</p>
+            <dl>
+              <dt>True Color (B4-B3-B2)</dt><dd>Imagem em cor natural, como uma foto. Use para conferir <b>nuvem e sombra de nuvem</b> antes de interpretar as outras camadas. Áreas cobertas não devem ser avaliadas.</dd>
+              <dt>NDVI</dt><dd>Índice de <b>vigor e biomassa</b>. É o mais usado para localizar manchas de falha, estande irregular ou desenvolvimento desigual. Tende a saturar (perder diferença) em lavoura muito fechada.</dd>
+              <dt>NDRE</dt><dd>Usa a banda <i>red-edge</i>. Mais sensível ao <b>teor de clorofila/nitrogênio</b> e continua diferenciando quando o NDVI já saturou. Bom para lavoura no fechamento.</dd>
+              <dt>Umidade (NDMI)</dt><dd>Indica o <b>conteúdo de água na folha</b>. Valores baixos podem apontar estresse hídrico, solo mais raso, arenoso ou compactado. Ajuda a separar seca de problema nutricional ou de manejo.</dd>
+              <dt>Falsa cor (B8-B4-B3)</dt><dd>Realça a vegetação em vermelho: vermelho forte = mais biomassa; verde-azulado = solo exposto ou palha. Boa para enxergar falhas, linhas de plantio e bordaduras.</dd>
+            </dl>
+            <p class="mp-guia-tit" style="font-size:13px; margin-top:4px;">Valores da legenda</p>
+            <ul class="mp-guia-lista">
+              <li>A barra vai do <b>vermelho</b> (valor mais baixo) ao <b>verde</b> (mais alto); os números nas pontas são os valores do índice <b>dentro daquele talhão, naquela data</b>.</li>
+              <li>O contraste é ajustado ao próprio talhão: vermelho é "abaixo da média deste talhão", não necessariamente lavoura ruim. Para comparar talhões ou datas, olhe os <b>números</b>, não só as cores.</li>
+              <li>Faixas de referência aproximadas (lavoura em desenvolvimento):
+                <br><b>NDVI:</b> abaixo de 0,3 = solo exposto ou planta pequena · 0,3 a 0,6 = vigor médio · acima de 0,6 = vigor alto.
+                <br><b>NDRE:</b> costuma ser mais baixo que o NDVI, em geral entre 0,1 e 0,5.
+                <br><b>NDMI:</b> abaixo de 0 = pouca água na folha · acima de 0,2 = folha bem hidratada.</li>
+              <li><b>Cinza</b> = pixel com nuvem ou sombra, fora da análise.</li>
+              <li>True Color e Falsa cor não têm escala de valores, só cor.</li>
+            </ul>
+            <p class="mp-guia-obs">Sempre confirme no campo, nos pontos marcados.</p>
+            <p class="mp-guia-atual" id="mpGuiaAtual"></p>
+          </div>
           <div class="mp-legbar" id="mpLegBarra"></div>
           <div class="mp-legtxt"><span id="mpLegMin"></span><span id="mpLegMeio">contraste dentro do talhão</span><span id="mpLegMax"></span></div>
           <button type="button" class="mp-btn" id="mpBtnSugerir" style="width:100%; margin-top:8px;">Sugerir pontos (mancha e referência)</button>
-        </div>
-        <div class="mp-grid" id="mpGridAjuste">
-          <button type="button" data-aj="w">◀</button><button type="button" data-aj="n">▲</button><button type="button" data-aj="s">▼</button><button type="button" data-aj="e">▶</button>
-          <button type="button" data-aj="menos">− Tam.</button><button type="button" data-aj="mais">+ Tam.</button><button type="button" data-aj="rotE">⟲</button><button type="button" data-aj="rotD">⟳</button>
-          <button type="button" data-aj="estH">↔ −</button><button type="button" data-aj="estHm">↔ +</button><button type="button" data-aj="estV">↕ −</button><button type="button" data-aj="estVm">↕ +</button>
         </div>
         <div class="mp-row" style="margin-top:8px; align-items:center;">
           <label class="mp-small" style="flex:1;">Transparência <input type="range" id="mpOpacity" min="20" max="100" value="80" style="width:100%;"></label>
           <label class="mp-small"><input type="checkbox" id="mpClip" checked> Recortar no contorno</label>
         </div>
         <div class="mp-row" style="margin-top:6px;">
-          <select id="mpPasso" class="mp-select" style="flex:1;"><option value="2">Passo fino</option><option value="10" selected>Passo médio</option><option value="40">Passo grande</option></select>
+          <button type="button" class="mp-btn" id="mpBtnAjMan" title="Mover, girar e mudar o tamanho da imagem">Ajustar posição</button>
           <button type="button" class="mp-btn mp-danger" id="mpBtnNdviDel">Remover imagem</button>
+        </div>
+        <div class="mp-import hidden" id="mpAjMan" style="margin-top:8px;">
+          <p class="mp-small" style="margin:0 0 6px;">Use só se a imagem não encaixar na borda amarela do talhão.</p>
+          <div class="mp-grid" id="mpGridAjuste">
+          <button type="button" data-aj="w">◀</button><button type="button" data-aj="n">▲</button><button type="button" data-aj="s">▼</button><button type="button" data-aj="e">▶</button>
+          <button type="button" data-aj="menos">− Tam.</button><button type="button" data-aj="mais">+ Tam.</button><button type="button" data-aj="rotE">⟲</button><button type="button" data-aj="rotD">⟳</button>
+          <button type="button" data-aj="estH">↔ −</button><button type="button" data-aj="estHm">↔ +</button><button type="button" data-aj="estV">↕ −</button><button type="button" data-aj="estVm">↕ +</button>
+        </div>
+          <select id="mpPasso" class="mp-select" style="width:100%; margin-top:6px;"><option value="2">Passo fino (2 m por toque)</option><option value="10" selected>Passo médio (10 m por toque)</option><option value="40">Passo grande (40 m por toque)</option></select>
         </div>
       </div>
     </div>
 
     <div class="section mp-sec">
       <div class="section-title" style="display:flex; justify-content:space-between; align-items:center;"><span>Pontos de avaliação <button type="button" class="mp-q" data-q="mpPontosAjuda" title="Como usar os pontos">?</button></span><span class="mp-small" id="mpPontosCount"></span></div>
-      <p class="mp-small mp-ajuda" id="mpPontosAjuda">Toque em ＋ no mapa e depois no local para marcar um ponto. Para mudar um ponto de lugar, segure e arraste o marcador. Foto e Anotar mandam o registro (com NDVI, NDRE, NDMI e a pista) para o talhão na aba Visita.</p><div id="mpPontos"></div>
-      <button type="button" class="btn btn-primary" id="mpBtnRelatorio" style="width:100%; margin-top:10px;">Colocar mapa do talhão no relatório</button>
+      <p class="mp-small mp-ajuda" id="mpPontosAjuda">Toque no botão do alfinete no mapa e depois no local para marcar um ponto. Tocar no número do ponto no mapa leva até o cartão dele aqui, onde fica a caixa de anotação. Para mudar um ponto de lugar, segure e arraste o marcador. A Foto vai para o talhão na aba Talhões.</p><div id="mpPontos"></div>
+      <button type="button" class="btn btn-primary" id="mpBtnRelatorio" style="width:100%; margin-top:10px;">Enviar imagem do satélite para o relatório</button>
     </div>
 
-    <div class="section mp-sec">
-      <div class="section-title">Mapa offline <button type="button" class="mp-q" data-q="mpOfflineInfo" title="Sobre o modo offline">?</button></div>
-      <p class="mp-small mp-ajuda" id="mpOfflineInfo">O GPS, o contorno, a imagem NDVI e os pontos funcionam sem internet. Só o fundo de satélite precisa ser baixado antes, com internet (na sede ou em casa).</p>
-      <button type="button" class="btn btn-secondary" id="mpBtnBaixar" style="width:100%;">Baixar fundo de satélite dos talhões</button>
-      <div class="mp-small" id="mpBaixarProg" style="margin-top:6px;"></div>
-    </div>
   </div>
 
   <!-- REPORT SCREEN -->
@@ -1868,6 +1995,29 @@ svg.leaflet-image-layer.leaflet-interactive path {
 </div>
 
 <div class="toast" id="toast"></div>
+<div class="lagarta-ov hidden" id="lagartaOv">
+  <div class="lagarta-card">
+    <svg id="lagartaSvg" viewBox="0 0 240 70" width="240" height="70" aria-hidden="true">
+      <path d="M0 58 Q60 52 120 58 T240 58" fill="none" stroke="#8fbf4a" stroke-width="5" stroke-linecap="round"/>
+      <g id="lagartaCorpo"></g>
+    </svg>
+    <div class="lagarta-txt" id="lagartaTxt">Processando...</div>
+  </div>
+</div>
+<div class="cmp-overlay hidden" id="cmpOverlay">
+  <div class="cmp-top">
+    <div class="cmp-titulo" id="cmpTitulo"></div>
+    <button type="button" class="cmp-btn" id="cmpBaixar" title="Baixar a comparação para a galeria" aria-label="Baixar imagem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></button>
+    <button type="button" class="cmp-btn" id="cmpRelatorio" title="Colocar a comparação no relatório (aba Talhões)" aria-label="Colocar no relatório"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="12" x2="12" y2="18"/><line x1="9" y1="15" x2="15" y2="15"/></svg></button>
+    <button type="button" class="cmp-btn" id="cmpLayout" title="Trocar: lado a lado / um em cima do outro" aria-label="Trocar disposição"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="12" y1="4" x2="12" y2="20"/></svg></button>
+    <button type="button" class="cmp-btn" id="cmpFechar" title="Fechar comparação" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
+  </div>
+  <div class="cmp-dica" id="cmpDica"></div>
+  <div class="cmp-area lado" id="cmpArea">
+    <div class="cmp-painel"><div class="cmp-mapa" id="cmpMapA"></div><div class="cmp-ctrl"><select class="cmp-sel" id="cmpDataA" aria-label="Data da primeira imagem"></select><select class="cmp-sel" id="cmpSelA" aria-label="Camada da primeira imagem"></select></div></div>
+    <div class="cmp-painel"><div class="cmp-mapa" id="cmpMapB"></div><div class="cmp-ctrl"><select class="cmp-sel" id="cmpDataB" aria-label="Data da segunda imagem"></select><select class="cmp-sel" id="cmpSelB" aria-label="Camada da segunda imagem"></select></div></div>
+  </div>
+</div>
 
 <script>
 // O app inicia quando a página termina de carregar, assim o "molde" do arquivo para editar
@@ -2318,14 +2468,36 @@ document.addEventListener('DOMContentLoaded', function(){
   }
 
   // ---- Tabs ----
+  // o Mapa só abre com os dados da visita preenchidos (as imagens e pontos ficam ligados a esta visita)
+  const CAMPOS_VISITA = [['f_produtor','Produtor']];   // só o produtor é obrigatório
+  CAMPOS_VISITA.forEach(([id]) => $(id).addEventListener('input', () => $(id).classList.remove('campo-falta')));
+  function faltamDadosVisita(){
+    const faltam = CAMPOS_VISITA.filter(([id]) => !$(id).value.trim());
+    CAMPOS_VISITA.forEach(([id]) => $(id).classList.toggle('campo-falta', faltam.some(f => f[0] === id)));
+    return faltam;
+  }
   document.querySelectorAll('.tab').forEach(tab=>{
     tab.addEventListener('click', ()=>{
+      if(tab.dataset.tab === 'mapa' || tab.dataset.tab === 'talhoes'){
+        const faltam = faltamDadosVisita();
+        if(faltam.length){
+          showToast('Preencha antes de abrir ' + (tab.dataset.tab === 'mapa' ? 'as Imagens' : 'os Talhões') + ': ' + faltam.map(f => f[1]).join(', ') + '.', 3500);
+          const fTab = document.querySelector('.tab[data-tab="form"]');
+          if(!fTab.classList.contains('active')) fTab.click();
+          const el = $(faltam[0][0]); el.scrollIntoView({behavior:'smooth', block:'center'}); setTimeout(() => el.focus(), 300);
+          return;
+        }
+      }
       document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
       tab.classList.add('active');
-      ['form','mapa','report','history'].forEach(s=>{
+      ['form','talhoes','mapa','report','history'].forEach(s=>{
         $('screen-'+s).classList.toggle('hidden', s !== tab.dataset.tab);
       });
-      $('bottombarForm').style.display = tab.dataset.tab === 'form' ? 'flex' : 'none';
+      $('bottombarForm').style.display = (tab.dataset.tab === 'form' || tab.dataset.tab === 'talhoes') ? 'flex' : 'none';
+      $('bottombarForm').classList.toggle('so-visita', tab.dataset.tab === 'form');
+      $('btnNovoTalhao2').classList.toggle('hidden', tab.dataset.tab !== 'talhoes');
+      document.body.classList.toggle('aba-limpa', tab.dataset.tab === 'talhoes' || tab.dataset.tab === 'mapa');   // galeria e câmera só na aba Talhões
+      if(tab.dataset.tab === 'form') atualizarResumoTalhoes();
       $('bottombarReport').style.display = tab.dataset.tab === 'report' ? 'flex' : 'none';
       if(tab.dataset.tab === 'report') renderReport();
       if(tab.dataset.tab === 'mapa' && window.__mapa) window.__mapa.onShow();
@@ -2657,7 +2829,11 @@ document.addEventListener('DOMContentLoaded', function(){
       if(!t) return;
       const novo = Object.assign({id:itemId()}, item);
       if(opt && opt.substituirMapa) t.items = t.items.filter(x => !x.mapaTalhao);
-      if(opt && opt.topo) t.items.unshift(novo); else t.items.push(novo);
+      if(opt && opt.aposMapas){
+        // mapas no começo do talhão, na ordem em que foram colocados (um depois do outro)
+        let i = 0; while(i < t.items.length && t.items[i].mapaTalhao) i++;
+        t.items.splice(i, 0, novo);
+      } else if(opt && opt.topo) t.items.unshift(novo); else t.items.push(novo);
       renderTalhoes();
       markDirty();
     }
@@ -2761,6 +2937,7 @@ document.addEventListener('DOMContentLoaded', function(){
   }
 
   function renderTalhoes(){
+    try{ atualizarResumoTalhoes(); }catch(_){}
     const list = $('talhoesList');
     list.innerHTML = talhoes.map((t, idx) => `
       <div class="section talhao-card${t.collapsed ? ' is-collapsed' : ''}" data-talhao-card="${t.id}" style="padding:14px;">
@@ -3010,7 +3187,21 @@ document.addEventListener('DOMContentLoaded', function(){
     });
   }
 
+  function irParaTalhoes(){
+    const tTab = document.querySelector('.tab[data-tab="talhoes"]');
+    if(!tTab.classList.contains('active')) tTab.click();
+    return tTab.classList.contains('active');   // false se faltam dados da visita
+  }
+  function atualizarResumoTalhoes(){
+    const el = $('talhoesResumo'); if(!el) return;
+    const n = talhoes.length, fotos = talhoes.reduce((a, t) => a + (t.items || []).length, 0);
+    el.innerHTML = n ? '<b>' + n + (n > 1 ? ' talhões' : ' talhão') + '</b> nesta visita · ' + fotos + ' registro' + (fotos === 1 ? '' : 's') + ' — toque para abrir a aba Talhões.'
+                     : 'Nenhum talhão ainda. Toque em "+ Novo talhão" para começar.';
+  }
+  $('talhoesResumo').addEventListener('click', () => { if(talhoes.length) irParaTalhoes(); });
+  $('btnNovoTalhao2').addEventListener('click', () => $('btnNovoTalhao').click());
   $('btnNovoTalhao').addEventListener('click', ()=>{
+    if(!irParaTalhoes()) return;
     try{
       talhoes.forEach(t => { t.collapsed = true; sortDaninhaLinhas(t); });
       const novo = {id:talhaoId(), seq: nextTalhaoSeq(), nome:'', area:'', items:[], daninhas: defaultDaninhas(), collapsed:false};
@@ -3235,7 +3426,7 @@ document.addEventListener('DOMContentLoaded', function(){
         ${renderReportItemsHtml()}
       </div>
       ${renderParecerReportHtml()}
-      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26v40</div>
+      <div id="reportFoot" class="report-foot">Gerado em ${new Date().toLocaleDateString('pt-BR')} · JPSoluçõesIntegradas.12/26v78</div>
     `;
     $('reportContainer').innerHTML = html;
 
@@ -3392,8 +3583,8 @@ document.addEventListener('DOMContentLoaded', function(){
             <div class="num">${String(idx+1).padStart(2,'0')}</div>
             <div class="content">
               ${it.type === 'foto'
-                ? `<div class="rd-media-wrap"><img src="${it.dataUrl}"><span class="rd-talhao-badge">${talhaoLabel(t)}</span></div>`
-                : `<div class="rd-media-wrap"><div class="vidph" data-play-video="${idx}">▶ Toque para assistir<br><span style="font-size:10px; opacity:.8;">${it.videoName || 'vídeo'}</span></div><span class="rd-talhao-badge">${talhaoLabel(t)}</span></div>
+                ? `<div class="rd-media-wrap"><span class="rd-talhao-badge">${talhaoLabel(t)}</span><img src="${it.dataUrl}"></div>`
+                : `<div class="rd-media-wrap"><span class="rd-talhao-badge">${talhaoLabel(t)}</span><div class="vidph" data-play-video="${idx}">▶ Toque para assistir<br><span style="font-size:10px; opacity:.8;">${it.videoName || 'vídeo'}</span></div></div>
                    <button class="btn btn-secondary no-print" style="width:100%; margin-bottom:6px;" data-share-video="${idx}" type="button">Compartilhar vídeo pelo WhatsApp</button>`}
               <div class="cap">${escHtmlText(it.caption) || '<em>sem legenda</em>'}</div>
               ${it.gps && !it.mapaTalhao ? `<div class="coord">📍 ${it.gps.lat.toFixed(6)}, ${it.gps.lng.toFixed(6)}${it.gps.acc ? ' (±' + it.gps.acc + ' m)' : ''}</div>` : ''}
@@ -3445,7 +3636,7 @@ document.addEventListener('DOMContentLoaded', function(){
     }
     document.querySelector('.tab[data-tab="report"]').click();
   });
-  $('btnBackEdit').addEventListener('click', ()=> document.querySelector('.tab[data-tab="form"]').click());
+  $('btnBackEdit').addEventListener('click', ()=> document.querySelector('.tab[data-tab="' + (talhoes.length ? 'talhoes' : 'form') + '"]').click());
   $('btnPdfChoice').addEventListener('click', exportPDF);
   $('btnEnviarEdicao').addEventListener('click', exportEtapa2File);
 
@@ -3515,7 +3706,8 @@ document.addEventListener('DOMContentLoaded', function(){
   async function desenharRegistro(pdf, it, nomeTalhao, num, x, y, cellW, cellH, captionPt, maxLines){
     const lineH = captionPt * 0.3528 * 1.2;
     const capReserve = maxLines * lineH + 3;
-    const mediaMaxH = cellH - capReserve;
+    const seloH = 8.5;   // faixa do nome do talhão ACIMA da imagem (não cobre o título dos mapas)
+    const mediaMaxH = cellH - capReserve - seloH;
 
     let w, h;
     if(it.type === 'foto'){
@@ -3526,7 +3718,7 @@ document.addEventListener('DOMContentLoaded', function(){
       w = cellW; h = Math.min(mediaMaxH, cellW * 9 / 16);
     }
     const px = x + (cellW - w) / 2;
-    const py = y;
+    const py = y + seloH;
 
     if(it.type === 'foto'){
       pdf.addImage(it.dataUrl, 'JPEG', px, py, w, h);
@@ -3546,9 +3738,9 @@ document.addEventListener('DOMContentLoaded', function(){
     const selo = pdf.splitTextToSize(String(num).padStart(2,'0') + ' · ' + nome, Math.max(20, w - 8))[0];
     const bw = pdf.getTextWidth(selo) + 5;
     pdf.setFillColor(38, 54, 52);
-    pdf.roundedRect(px + 2, py + 2, bw, 6.5, 1.2, 1.2, 'F');
+    pdf.roundedRect(px, y, bw, 6.5, 1.2, 1.2, 'F');
     pdf.setTextColor(255, 255, 255);
-    pdf.text(selo, px + 4.5, py + 6.4);
+    pdf.text(selo, px + 2.5, y + 4.4);
 
     // legenda
     const coordPdf = (it.gps && !it.mapaTalhao) ? ' — COORD.: ' + it.gps.lat.toFixed(6) + ', ' + it.gps.lng.toFixed(6) + (it.gps.acc ? ' (±' + it.gps.acc + ' M)' : '') : '';
@@ -3678,7 +3870,7 @@ document.addEventListener('DOMContentLoaded', function(){
         pdf.addImage(LOGO_MAIS_PROD, 'PNG', pw - margin - footerLogoWMp, footerLogoY, footerLogoWMp, footerLogoH, 'LOGO_MP');
         pdf.setFontSize(7);
         pdf.setTextColor(150, 150, 150);
-        pdf.text('JPSoluçõesIntegradas.12/26v40', pw / 2, ph - 4, {align:'center'});
+        pdf.text('JPSoluçõesIntegradas.12/26v78', pw / 2, ph - 4, {align:'center'});
       }
 
       const d = getFormData();
@@ -3800,11 +3992,13 @@ document.addEventListener('DOMContentLoaded', function(){
     let ativo = null, timer = null;
     const editorDe = el => (el && el.closest) ? el.closest('[data-editor-rico]') : null;
 
-    // sobe junto com o teclado do celular
+    // canto superior direito da caixa, na linha do título dela
     function posicionar(){
-      const vv = window.visualViewport;
-      const teclado = vv ? Math.max(0, window.innerHeight - vv.height - vv.offsetTop) : 0;
-      barra.style.bottom = teclado + 'px';
+      if(!ativo) return;
+      const r = ativo.getBoundingClientRect();
+      const w = barra.offsetWidth || 70, h = barra.offsetHeight || 32;
+      barra.style.left = (window.scrollX + r.right - w) + 'px';
+      barra.style.top = (window.scrollY + r.top - h - 4) + 'px';
     }
     // acende o botão quando a formatação está ligada onde está o cursor
     function atualizarBotoes(){
@@ -3843,9 +4037,10 @@ document.addEventListener('DOMContentLoaded', function(){
     });
 
     document.addEventListener('selectionchange', () => { if(ativo) atualizarBotoes(); });
+    window.addEventListener('resize', posicionar);
+    document.addEventListener('input', e => { if(editorDe(e.target)) posicionar(); });
     if(window.visualViewport){
       window.visualViewport.addEventListener('resize', posicionar);
-      window.visualViewport.addEventListener('scroll', posicionar);
     }
   })();
 
@@ -3927,6 +4122,9 @@ document.addEventListener('DOMContentLoaded', function(){
         </div>
         <button class="fe-undo" id="feDesfazer" type="button" title="Desfazer última marcação">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L5 10l4-4"/><path d="M5 10h11a4 4 0 0 1 0 8h-1"/></svg>
+        </button>
+        <button class="fe-undo fe-baixar" id="feBaixar" type="button" title="Baixar a imagem para a galeria" aria-label="Baixar imagem">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         </button>
         <button class="fe-clear" id="feLimpar" type="button">Limpar marcações</button>
       </div>
@@ -4165,6 +4363,28 @@ document.addEventListener('DOMContentLoaded', function(){
   $('feInputFoto').addEventListener('change', aoEscolherArquivo);
   $('feInputGaleria').addEventListener('change', aoEscolherArquivo);
 
+  // baixa a imagem como está na tela (com as marcações) para o celular
+  $('feBaixar').addEventListener('click', () => {
+    if (!canvas) return;
+    const d = new Date(), z = (n) => String(n).padStart(2, '0');
+    const nome = `sentinel-camp-${d.getFullYear()}${z(d.getMonth()+1)}${z(d.getDate())}-${z(d.getHours())}${z(d.getMinutes())}${z(d.getSeconds())}.jpg`;
+    canvas.toBlob(async (blob) => {
+      if (!blob) { alert('Não foi possível gerar a imagem.'); return; }
+      const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      if (ios && window.File && navigator.canShare) {
+        // no iPhone o caminho para a galeria é "Salvar imagem" no menu de compartilhar
+        const arq = new File([blob], nome, { type: 'image/jpeg' });
+        if (navigator.canShare({ files: [arq] })) { try { await navigator.share({ files: [arq] }); } catch (_) {} return; }
+      }
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = nome; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+      const t = document.getElementById('toast');
+      if (t) { t.textContent = 'Imagem baixada — aparece na galeria (pasta Download).'; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 3000); }
+    }, 'image/jpeg', 0.92);
+  });
+
   // abre uma foto JÁ SALVA no editor para mudar marcações e legenda
   // baseUrl = mesma foto sem marcações (se existir); aoSalvar(dataUrl, legenda, baseUrl)
   window.abrirEditorFoto = function(dataUrl, legenda, baseUrl, aoSalvar){
@@ -4213,7 +4433,26 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
   // talhoes: [{nome, rings:[[[lat,lng],...]]}] · ndvi: {nome:{img,cLat,cLng,wM,hM,rot,op,clip,fonte}}
   // pontos: [{id,num,talhao,lat,lng,tipo:'mancha'|'ref',status,nota}]
   let S = vazio();
-  function vazio(){ return {talhoes:[], sel:'', ndvi:{}, pontos:[], alvo:null}; }
+  function vazio(){ return {talhoes:[], sel:'', ndvi:{}, hist:{}, pontos:[], alvo:null}; }
+  // datas anteriores de cada talhão (para comparar): hist[nome][data] = imagem; guarda até 4 além da atual
+  const MAX_HIST = 4;
+  const dataNum = d => { const m = String(d || '').match(/(\d{2})\/(\d{2})\/(\d{4})/); return m ? +(m[3] + m[2] + m[1]) : 0; };
+  function guardarAnterior(nome, ant, nova){
+    if(!S.hist) S.hist = {};
+    const h = S.hist[nome] || (S.hist[nome] = {});
+    if(nova.data) delete h[nova.data];
+    if(ant && ant.fonte === 'sentinel' && ant.data && ant.data !== nova.data) h[ant.data] = ant;
+    Object.keys(h).sort((a, b) => dataNum(b) - dataNum(a)).slice(MAX_HIST).forEach(d => delete h[d]);
+  }
+  function datasDe(nome){
+    const atual = S.ndvi[nome], h = (S.hist && S.hist[nome]) || {};
+    const lista = Object.keys(h).map(d => ({data: d, o: h[d]}));
+    if(atual && atual.fonte === 'sentinel') lista.push({data: atual.data || 'atual', o: atual});
+    return lista.sort((a, b) => dataNum(b.data) - dataNum(a.data));
+  }
+  let CamadaFundo = null, marcadores = {};
+  let destacar = false; try{ destacar = localStorage.getItem('sentinelcamp_destacar') === '1'; }catch(_){}
+  const isolando = () => destacar && !!S.sel;
   let map = null, tileLayer = null, polyLayer = null, pontosLayer = null, fotosLayer = null, pinLayer = null;
   let ndviCanvas = null, imgCache = {};
   let marcando = false;
@@ -4221,6 +4460,36 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
 
   function mudou(){ if(app()) app().markDirty(); }
   function toast(m, ms){ if(app()) app().toast(m, ms); }
+  // ---------- "processando": lagarta falsa-medideira andando ----------
+  const lagarta = {raf: null, t0: 0, n: 0};
+  function lagartaDesenhar(t){
+    const L = 56, S = 26, CIC = 1100, W = 240, y = 54;            // comprimento, passo, ms por passo
+    const ciclo = (t - lagarta.t0) / CIC, k = Math.floor(ciclo), f = ciclo - k;
+    const base = ((k * S) % (W + L)) - L;                         // onde está o rabo no começo do passo
+    let cauda, cabeca;
+    if(f < 0.5){ const e = f / 0.5; cauda = base + S * e; cabeca = base + L; }          // traz o rabo (dobra)
+    else { const e = (f - 0.5) / 0.5; cauda = base + S; cabeca = base + S + (L - S) + S * e; }   // estica a frente
+    const d = cabeca - cauda, alto = Math.sqrt(Math.max(0, (L/2) ** 2 - (d/2) ** 2)) * 1.15;
+    const mx = (cauda + cabeca) / 2;
+    const corpo = `M${cauda} ${y} Q${mx} ${y - alto * 2} ${cabeca} ${y}`;
+    let patas = '';
+    [cauda + 3, cauda + 8, cabeca - 4].forEach(x => { patas += `<line x1="${x}" y1="${y}" x2="${x}" y2="${y + 4}" stroke="#3d7a22" stroke-width="2.5" stroke-linecap="round"/>`; });
+    $('lagartaCorpo').innerHTML = patas +
+      `<path d="${corpo}" fill="none" stroke="#5aa832" stroke-width="10" stroke-linecap="round"/>` +
+      `<path d="${corpo}" fill="none" stroke="#9fd66b" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 6"/>` +
+      `<circle cx="${cabeca + 4}" cy="${y - 4}" r="7" fill="#5aa832"/><circle cx="${cabeca + 7}" cy="${y - 6}" r="1.8" fill="#1f2b29"/>`;
+    lagarta.raf = requestAnimationFrame(lagartaDesenhar);
+  }
+  function processando(txt){
+    $('lagartaTxt').textContent = txt || 'Processando...';
+    $('lagartaOv').classList.remove('hidden');
+    if(!lagarta.raf){ lagarta.t0 = performance.now(); lagarta.raf = requestAnimationFrame(lagartaDesenhar); }
+  }
+  function fimProcessando(){
+    $('lagartaOv').classList.add('hidden');
+    if(lagarta.raf){ cancelAnimationFrame(lagarta.raf); lagarta.raf = null; }
+  }
+  const umQuadro = () => new Promise(ok => requestAnimationFrame(() => setTimeout(ok, 30)));
   function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
   const norm = s => String(s || '').trim().toLowerCase();
 
@@ -4230,6 +4499,11 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     const dLat = (b[0]-a[0]) * Math.PI/180, dLng = (b[1]-a[1]) * Math.PI/180;
     const x = Math.sin(dLat/2)**2 + Math.cos(a[0]*Math.PI/180) * Math.cos(b[0]*Math.PI/180) * Math.sin(dLng/2)**2;
     return 2 * R * Math.asin(Math.sqrt(x));
+  }
+  function rumoGraus(a, b){
+    const y = Math.sin((b[1]-a[1])*Math.PI/180) * Math.cos(b[0]*Math.PI/180);
+    const x = Math.cos(a[0]*Math.PI/180)*Math.sin(b[0]*Math.PI/180) - Math.sin(a[0]*Math.PI/180)*Math.cos(b[0]*Math.PI/180)*Math.cos((b[1]-a[1])*Math.PI/180);
+    return (Math.atan2(y, x) * 180/Math.PI + 360) % 360;
   }
   function rumo(a, b){
     const y = Math.sin((b[1]-a[1])*Math.PI/180) * Math.cos(b[0]*Math.PI/180);
@@ -4460,9 +4734,11 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     ndvi: {curto: 'NDVI',      titulo: 'NDVI',                 dica: 'vigor e biomassa'},
     ndre: {curto: 'NDRE',      titulo: 'NDRE (red-edge)',      dica: 'vigor com a lavoura fechada — satura menos que o NDVI'},
     ndmi: {curto: 'Umidade',   titulo: 'NDMI (umidade)',       dica: 'água na folha — separa estresse hídrico de nutrição'},
-    fc:   {curto: 'Falsa cor', titulo: 'Falsa cor (B8-B4-B3)', dica: 'vermelho = mais vegetação; verde-azulado = mais solo ou palha'}
+    fc:   {curto: 'Falsa cor', titulo: 'Falsa cor (B8-B4-B3)', dica: 'vermelho = mais vegetação; verde-azulado = mais solo ou palha'},
+    tc:   {curto: 'True Color', titulo: 'True Color (B4-B3-B2)',  dica: 'como uma foto: planta verde, solo marrom, nuvem branca e sombra escura'}
   };
-  const ORDEM_CAMADAS = ['ndvi', 'ndre', 'ndmi', 'fc'];
+  const ORDEM_CAMADAS = ['tc', 'ndvi', 'ndre', 'ndmi', 'fc'];
+  const camadaRgb = k => k === 'fc' || k === 'tc';
 
   // grade de valores guardada com a visita (Uint16, 0 = sem dado) → Float32Array em memória
   const gradeCache = {};
@@ -4543,7 +4819,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
       const nomes = Object.keys(tiffs), bandas = {};
       const banda = cod => nomes.find(n => new RegExp('(^|[^A-Z0-9])' + cod + '([^0-9A-Z]|$)', 'i').test(n));
       let base = null;
-      [['B03','B0?3'], ['B04','B0?4'], ['B05','B0?5'], ['B08','B0?8'], ['B8A','B8A'], ['B11','B11'], ['SCL','SCL']].forEach(([k, re]) => {
+      [['B02','B0?2'], ['B03','B0?3'], ['B04','B0?4'], ['B05','B0?5'], ['B08','B0?8'], ['B8A','B8A'], ['B11','B11'], ['SCL','SCL']].forEach(([k, re]) => {
         const n = banda(re); if(!n) return;
         const t = lerGeoTiff(tiffs[n]);
         if(base && (t.W !== base.W || t.H !== base.H)) throw new Error('as bandas vieram com tamanhos diferentes');
@@ -4589,6 +4865,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     if(B.B05 && nir) idx.ndre = semNuvem(indice(nir, B.B05));
     if(B.B11 && nir) idx.ndmi = semNuvem(indice(nir, B.B11));
     const temFc = B.B08 && B.B04 && B.B03;
+    const temTc = B.B04 && B.B03 && B.B02;
     const dx = (cena.geo.e - cena.geo.w) / cena.W, dy = (cena.geo.n - cena.geo.s) / cena.H;
     const feitos = [];
     S.talhoes.forEach(t => {
@@ -4629,11 +4906,18 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
         if(st.every(x => x)) camadas.fc = {img: pinta(ch[0], i => ch[0][i] > 0
           ? ch.map((a, j) => 255 * Math.max(0, Math.min(1, (a[i] - st[j].vmin) / (st[j].vmax - st[j].vmin)))) : [0, 0, 0])};
       }
+      if(temTc){
+        // cor real SEM tirar a nuvem: é para enxergar a nuvem em cima do talhão
+        const ch = [B.B04, B.B03, B.B02].map(a => recorte(a, cena.W, c0, r0, w, h));
+        const tom = x => 255 * Math.pow(Math.max(0, Math.min(1, x * 3)), 0.85);   // brilho parecido com o do Copernicus Browser
+        camadas.tc = {img: pngDe(w, h, i => isFinite(ch[0][i]) && isFinite(ch[1][i]) && isFinite(ch[2][i]) && (ch[0][i] > 0 || ch[1][i] > 0 || ch[2][i] > 0) ? ch.map(a => tom(a[i])) : null)};
+      }
       const ant = S.ndvi[t.nome];
       const cLat = (g.n + g.s) / 2, cLng = (g.e + g.w) / 2;
       const o = {fonte: 'sentinel', data: cena.data, nuvem, cLat, cLng, wM: (g.e - g.w) * mLng(cLat), hM: (g.n - g.s) * mLat, rot: 0,
         op: ant && ant.op != null ? ant.op : 0.85, clip: true, camada: ant && ant.camada && camadas[ant.camada] ? ant.camada : 'ndvi', camadas};
       usarCamada(o, o.camada);
+      guardarAnterior(t.nome, ant, o);
       S.ndvi[t.nome] = o;
       feitos.push({nome: t.nome, nuvem});
     });
@@ -4648,7 +4932,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
   }
   function nuvemAjuda(o){
     if(!o || o.fonte !== 'sentinel') return '';
-    if(o.nuvem == null) return 'O download não trouxe a banda SCL, então o app não sabe onde há nuvem. Confira em True color no Copernicus antes de confiar nas manchas. No próximo download, marque também a SCL em Cruas.';
+    if(o.nuvem == null) return 'O download não trouxe a banda SCL, então o app não sabe onde há nuvem. Confira na camada True Color antes de confiar nas manchas. No próximo download, marque também a SCL em Cruas.';
     return 'Calculado pela banda SCL do próprio satélite. Áreas com nuvem, sombra de nuvem ou cirro aparecem em cinza e ficam fora do contraste e das sugestões de pontos. Acima de ' + LIMITE_NUVEM + '% do talhão, a imagem é pouco confiável: prefira outra data.';
   }
   // copia a camada escolhida para os campos que o mapa e o relatório desenham
@@ -4724,6 +5008,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
         return img;
       }
     });
+    CamadaFundo = Camada;
     tileLayer = new Camada(TILE_URL, {maxNativeZoom:18, maxZoom:20, attribution:'Imagem de fundo © Esri'}).addTo(map);
     map.createPane('ndvi'); map.getPane('ndvi').style.zIndex = 350; map.getPane('ndvi').style.pointerEvents = 'none';
     ndviCanvas = L.DomUtil.create('canvas', '', map.getPane('ndvi'));
@@ -4732,10 +5017,176 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     pontosLayer = L.layerGroup().addTo(map);
     pinLayer = L.layerGroup().addTo(map);
     map.on('move zoom resize viewreset', desenharNdvi);
-    map.on('click', e => { if(marcando) novoPonto(e.latlng.lat, e.latlng.lng); });
+    map.on('click', e => {
+      if(marcando){ novoPonto(e.latlng.lat, e.latlng.lng); return; }
+      // tocar dentro de um talhão seleciona ele; tocar fora tira a seleção
+      const t = S.talhoes.find(x => x.rings.some(r => dentro([e.latlng.lat, e.latlng.lng], r)));
+      const novo = t ? t.nome : '';
+      if(novo === (S.sel || '')) return;
+      S.sel = novo;
+      renderSelect(); redesenharTudo(false); renderAjuste(); renderPontos(); atualizarStatus(); mudou();
+    });
     map.setView([-15.8, -47.9], 4);
     redesenharTudo(true);
   }
+
+  // ---------- comparar duas camadas do mesmo talhão ----------
+  const CMP_CHAVE = 'sentinelcamp_comparar';
+  const cmp = {A: null, B: null, sinc: false};
+  function cmpCriar(idMapa, idSel){
+    const m = L.map(idMapa, {zoomAnimation:false, fadeAnimation:false, attributionControl:false, zoomControl:false, maxZoom:20});
+    new CamadaFundo(TILE_URL, {maxNativeZoom:18, maxZoom:20}).addTo(m);
+    m.createPane('cmpImg'); m.getPane('cmpImg').style.zIndex = 350; m.getPane('cmpImg').style.pointerEvents = 'none';
+    const canvas = L.DomUtil.create('canvas', '', m.getPane('cmpImg'));
+    const linhas = L.layerGroup().addTo(m);
+    const P = {m, canvas, linhas, sel: $(idSel), dt: $(idSel.replace('Sel', 'Data'))};
+    m.on('move zoom resize viewreset', () => cmpDesenhar(P));
+    P.sel.addEventListener('change', () => cmpDesenhar(P));
+    P.dt.addEventListener('change', () => { cmpCamadas(P, P.sel.value); cmpDesenhar(P); });
+    return P;
+  }
+  function cmpDesenhar(P){
+    const m = P.m, size = m.getSize(), dpr = window.devicePixelRatio || 1;
+    const cv = P.canvas;
+    cv.width = size.x * dpr; cv.height = size.y * dpr; cv.style.width = size.x + 'px'; cv.style.height = size.y + 'px';
+    L.DomUtil.setPosition(cv, m.containerPointToLayerPoint([0, 0]));
+    const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, size.x, size.y);
+    const o = cmpImagem(P), t = talhaoSel();
+    const Lc = o && o.camadas && o.camadas[P.sel.value];
+    if(!Lc || !t) return;
+    const im = imgDe(Lc.img);
+    if(!im.complete || !im.naturalWidth){ im.addEventListener('load', () => cmpDesenhar(P), {once:true}); return; }
+    const proj = (la, lo) => m.latLngToContainerPoint([la, lo]);
+    const ctr = m.getCenter(), a = proj(ctr.lat, ctr.lng), b = proj(ctr.lat, ctr.lng + 100 / mLng(ctr.lat));
+    const pxPorM = (b.x - a.x) / 100;
+    ctx.save();
+    ctx.beginPath();
+    t.rings.forEach(r => r.forEach((p, i) => { const q = proj(p[0], p[1]); i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y); }));
+    ctx.closePath(); ctx.clip();
+    const c = proj(o.cLat, o.cLng);
+    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+    ctx.translate(c.x, c.y); ctx.rotate((o.rot || 0) * Math.PI/180);
+    const w = o.wM * pxPorM, h = o.hM * pxPorM;
+    ctx.drawImage(im, -w/2, -h/2, w, h);
+    ctx.restore();
+  }
+  function cmpImagem(P){ const e = datasDe(S.sel).find(x => x.data === P.dt.value); return e ? e.o : null; }
+  // preenche as camadas que a data escolhida tem, mantendo a escolhida se existir
+  function cmpCamadas(P, quer){
+    const o = cmpImagem(P);
+    const disp = o && o.camadas ? ORDEM_CAMADAS.filter(k => o.camadas[k]) : [];
+    P.sel.innerHTML = disp.map(k => `<option value="${k}">${CAMADAS[k].curto}</option>`).join('');
+    P.sel.value = disp.includes(quer) ? quer : (disp.includes('ndvi') ? 'ndvi' : disp[0] || '');
+  }
+  function cmpLayout(pilha){
+    $('cmpArea').className = 'cmp-area ' + (pilha ? 'pilha' : 'lado');
+    // o ícone mostra a disposição para a qual o botão troca
+    $('cmpLayout').querySelector('line').setAttribute('x1', pilha ? 12 : 3); $('cmpLayout').querySelector('line').setAttribute('x2', pilha ? 12 : 21);
+    $('cmpLayout').querySelector('line').setAttribute('y1', pilha ? 4 : 12); $('cmpLayout').querySelector('line').setAttribute('y2', pilha ? 20 : 12);
+    try{ localStorage.setItem(CMP_CHAVE, pilha ? 'pilha' : 'lado'); }catch(_){}
+    setTimeout(() => { [cmp.A, cmp.B].forEach(P => P.m.invalidateSize()); cmpEnquadrar(); }, 30);
+  }
+  function cmpEnquadrar(){
+    const t = talhaoSel(); if(!t) return;
+    const bb = bboxDe(t.rings);
+    cmp.sinc = true;
+    [cmp.A, cmp.B].forEach(P => P.m.fitBounds([[bb.s, bb.w], [bb.n, bb.e]], {padding:[12, 12], animate:false}));
+    cmp.sinc = false;
+    [cmp.A, cmp.B].forEach(cmpDesenhar);
+  }
+  function abrirComparar(){
+    const o = S.ndvi[S.sel];
+    if(!o || o.fonte !== 'sentinel' || !o.camadas){ toast('Selecione um talhão com imagem do Sentinel.'); return; }
+    const datas = datasDe(S.sel);
+    $('cmpOverlay').classList.remove('hidden');
+    if(!cmp.A){
+      cmp.A = cmpCriar('cmpMapA', 'cmpSelA'); cmp.B = cmpCriar('cmpMapB', 'cmpSelB');
+      // os dois mapas andam juntos
+      const ligar = (X, Y) => X.m.on('move', () => { if(cmp.sinc) return; cmp.sinc = true; Y.m.setView(X.m.getCenter(), X.m.getZoom(), {animate:false}); cmp.sinc = false; });
+      ligar(cmp.A, cmp.B); ligar(cmp.B, cmp.A);
+    }
+    const optsD = datas.map(e => `<option value="${esc(e.data)}">${esc(e.data)}${e.o === o ? ' (atual)' : ''}</option>`).join('');
+    cmp.A.dt.innerHTML = optsD; cmp.B.dt.innerHTML = optsD;
+    const dAtual = o.data || 'atual', atual = o.camada || 'ndvi';
+    cmp.A.dt.value = dAtual; cmpCamadas(cmp.A, atual);
+    if(datas.length > 1){   // tem data anterior: mesma camada, data anterior
+      cmp.B.dt.value = datas.find(e => e.data !== dAtual).data; cmpCamadas(cmp.B, cmp.A.sel.value);
+    } else {                // só uma data: compara com o True Color (ou outra camada)
+      cmp.B.dt.value = dAtual; cmpCamadas(cmp.B, cmp.A.sel.value !== 'tc' ? 'tc' : 'ndvi');
+      if(cmp.B.sel.value === cmp.A.sel.value){ const outra = Array.from(cmp.B.sel.options).map(x => x.value).find(k => k !== cmp.A.sel.value); if(outra) cmp.B.sel.value = outra; }
+    }
+    $('cmpTitulo').textContent = S.sel;
+    $('cmpDica').textContent = datas.length > 1 ? '' : 'Só há uma data deste talhão. Para comparar datas, baixe outra em Atualizar imagens: o app guarda até ' + (MAX_HIST + 1) + ' datas por talhão.';
+    // contornos e pontos do talhão nos dois lados
+    const t = talhaoSel();
+    [cmp.A, cmp.B].forEach(P => {
+      P.linhas.clearLayers();
+      S.talhoes.forEach(x => L.polygon(x.rings, {color: x.nome === S.sel ? '#ffeb3b' : '#ffffff', weight: x.nome === S.sel ? 2.5 : 1, fill:false, interactive:false, opacity: x.nome === S.sel ? 1 : 0.6}).addTo(P.linhas));
+      S.pontos.filter(p => p.talhao === S.sel).forEach(p => L.marker([p.lat, p.lng], {icon: iconePonto(p), interactive:false}).addTo(P.linhas));
+    });
+    let pilha = false; try{ pilha = localStorage.getItem(CMP_CHAVE) === 'pilha'; }catch(_){}
+    cmpLayout(pilha);
+  }
+  // imagem de um lado da comparação, no mesmo padrão do mapa do relatório
+  function cmpImagemPainel(P){
+    const o = cmpImagem(P); if(!o) return null;
+    const copia = Object.assign({}, o, {op: 1}); usarCamada(copia, P.sel.value);
+    const salvo = S.ndvi[S.sel]; S.ndvi[S.sel] = copia;
+    try{ return renderImagemMapa(S.sel, null); } finally { S.ndvi[S.sel] = salvo; }
+  }
+  function cmpRotulo(P){ return CAMADAS[P.sel.value].curto + ' ' + P.dt.value; }
+  // junta os dois lados numa imagem só, na disposição que está na tela
+  async function cmpMontar(){
+    const urls = [cmpImagemPainel(cmp.A), cmpImagemPainel(cmp.B)];
+    if(urls.some(u => !u)) return null;
+    const ims = await Promise.all(urls.map(u => new Promise((ok, erro) => { const im = new Image(); im.onload = () => ok(im); im.onerror = erro; im.src = u; })));
+    const pilha = $('cmpArea').classList.contains('pilha'), gap = 16;
+    const c = document.createElement('canvas');
+    c.width = pilha ? Math.max(ims[0].width, ims[1].width) : ims[0].width + ims[1].width + gap;
+    c.height = pilha ? ims[0].height + ims[1].height + gap : Math.max(ims[0].height, ims[1].height);
+    const ctx = c.getContext('2d'); ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, c.width, c.height);
+    ctx.drawImage(ims[0], 0, 0);
+    if(pilha){ ctx.drawImage(ims[1], 0, ims[0].height + gap); ctx.fillStyle = '#cccccc'; ctx.fillRect(40, ims[0].height + gap/2 - 1, c.width - 80, 2); }
+    else { ctx.drawImage(ims[1], ims[0].width + gap, 0); ctx.fillStyle = '#cccccc'; ctx.fillRect(ims[0].width + gap/2 - 1, 40, 2, c.height - 80); }
+    // reduz para no máximo 1600 px de largura (relatório e WhatsApp)
+    const esc = Math.min(1, 1600 / c.width);
+    if(esc < 1){ const d = document.createElement('canvas'); d.width = Math.round(c.width * esc); d.height = Math.round(c.height * esc); const dx = d.getContext('2d'); dx.imageSmoothingQuality = 'high'; dx.drawImage(c, 0, 0, d.width, d.height); return d; }
+    return c;
+  }
+  $('cmpRelatorio').addEventListener('click', async () => {
+    try{
+      const c = await cmpMontar(); if(!c){ toast('Escolha as duas imagens.'); return; }
+      const tid = app().ensureTalhao(S.sel);
+      app().addItem(tid, {type:'foto', dataUrl: c.toDataURL('image/jpeg', 0.88),
+        caption: 'Comparação Sentinel-2 do talhão: ' + cmpRotulo(cmp.A) + ' × ' + cmpRotulo(cmp.B) + '.'});
+      toast('Comparação colocada no talhão "' + S.sel + '" (aba Talhões). Dá para editar a legenda lá.', 3500);
+    }catch(err){ toast('Não consegui montar a imagem: ' + err.message, 4000); }
+  });
+  $('cmpBaixar').addEventListener('click', async () => {
+    try{
+      const c = await cmpMontar(); if(!c){ toast('Escolha as duas imagens.'); return; }
+      const nome = ('comparacao-' + S.sel + '-' + cmpRotulo(cmp.A) + '-x-' + cmpRotulo(cmp.B)).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.jpg';
+      const blob = await new Promise(ok => c.toBlob(ok, 'image/jpeg', 0.9));
+      const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      if(ios && window.File && navigator.canShare){
+        const arq = new File([blob], nome, {type: 'image/jpeg'});
+        if(navigator.canShare({files: [arq]})){ try{ await navigator.share({files: [arq]}); }catch(_){} return; }
+      }
+      const url = URL.createObjectURL(blob), a = document.createElement('a');
+      a.href = url; a.download = nome; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+      toast('Imagem baixada — aparece na galeria (pasta Download).', 3000);
+    }catch(err){ toast('Não consegui montar a imagem: ' + err.message, 4000); }
+  });
+  $('mpBtnComparar').addEventListener('click', abrirComparar);
+  $('mpBtnDestacar').addEventListener('click', () => {
+    destacar = !destacar;
+    try{ localStorage.setItem('sentinelcamp_destacar', destacar ? '1' : '0'); }catch(_){}
+    redesenharTudo(destacar);   // ao ligar, aproxima no talhão
+    toast(destacar ? 'Só o talhão selecionado (fundo escondido). Toque de novo para voltar.' : 'Fundo e talhões vizinhos de volta.');
+  });
+  $('cmpLayout').addEventListener('click', () => cmpLayout(!$('cmpArea').classList.contains('pilha')));
+  $('cmpFechar').addEventListener('click', () => $('cmpOverlay').classList.add('hidden'));
 
   function imgDe(src){
     if(imgCache[src]) return imgCache[src];
@@ -4747,10 +5198,19 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
   }
 
   // desenha o NDVI (centro, largura e altura em metros, giro) num canvas sobre o fundo
-  function pintarNdvi(ctx, proj, pxPorM, comClip){
+  // destacar = true (mapa da tela): com um talhão selecionado, só ele mostra a camada escolhida;
+  // os outros mostram a cor real (ou só o contorno, se a imagem não tiver a banda azul)
+  function pintarNdvi(ctx, proj, pxPorM, comClip, destacar){
     Object.keys(S.ndvi).forEach(nome => {
       const o = S.ndvi[nome];
-      const im = imgDe(o.img);
+      let src = o.img;
+      if(destacar && isolando() && nome !== S.sel) return;
+      if(destacar && S.sel && nome !== S.sel){
+        const tc = o.fonte === 'sentinel' && o.camadas && o.camadas.tc;
+        if(!tc) return;
+        src = tc.img;
+      }
+      const im = imgDe(src);
       if(!im.complete || !im.naturalWidth) return;
       const t = S.talhoes.find(x => x.nome === nome);
       ctx.save();
@@ -4760,7 +5220,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
         ctx.closePath(); ctx.clip();
       }
       const c = proj(o.cLat, o.cLng);
-      ctx.globalAlpha = o.op == null ? 0.85 : o.op;
+      ctx.globalAlpha = destacar && isolando() && nome === S.sel ? 1 : (o.op == null ? 0.85 : o.op);
       ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
       ctx.translate(c.x, c.y);
       ctx.rotate((o.rot || 0) * Math.PI/180);
@@ -4783,25 +5243,37 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     const a = map.latLngToContainerPoint(ctr);
     const b = map.latLngToContainerPoint([ctr.lat, ctr.lng + 100 / mLng(ctr.lat)]);
     const pxPorM = (b.x - a.x) / 100;
-    pintarNdvi(ctx, (la, lo) => map.latLngToContainerPoint([la, lo]), pxPorM, true);
+    pintarNdvi(ctx, (la, lo) => map.latLngToContainerPoint([la, lo]), pxPorM, true, true);
   }
 
   function iconePonto(p){
     const cor = p.tipo === 'ref' ? '#2471a3' : '#c0392b';
     const borda = p.status === 'confirmado' ? '#acc050' : (p.status === 'descartado' ? '#888' : '#fff');
+    if(p.id === S.alvo)   // ponto selecionado: maior, borda amarela e pulsando
+      return L.divIcon({className:'', iconSize:[36,36], iconAnchor:[18,36],
+        html:`<div class="mp-pin alvo" style="background:${cor}"><span>${p.num}</span></div>`});
     return L.divIcon({className:'', iconSize:[26,26], iconAnchor:[13,26],
       html:`<div class="mp-pin" style="background:${cor}; border-color:${borda}"><span>${p.num}</span></div>`});
   }
   function redesenharTudo(enquadrar){
     if(!map) return;
     polyLayer.clearLayers(); pontosLayer.clearLayers(); fotosLayer.clearLayers();
+    const iso = isolando();
+    if(tileLayer) tileLayer.setOpacity(iso ? 0 : 1);
     S.talhoes.forEach(t => {
       const sel = t.nome === S.sel;
-      L.polygon(t.rings, {color: sel ? '#ffeb3b' : '#ffffff', weight: sel ? 3 : 1.5, fill:false, interactive:false, opacity: sel ? 1 : 0.7}).addTo(polyLayer);
+      L.polygon(t.rings, {color: sel ? '#ffeb3b' : '#ffffff', weight: sel ? 3 : (iso ? 1 : 1.5), fill:false, interactive:false, opacity: sel ? 1 : (iso ? 0.35 : 0.7)}).addTo(polyLayer);
     });
+    $('mpBtnDestacar').classList.toggle('hidden', !S.sel);
+    $('mpBtnDestacar').classList.toggle('on', iso);
+    marcadores = {};
     S.pontos.forEach(p => {
-      L.marker([p.lat, p.lng], {icon: iconePonto(p), draggable: true, autoPan: true})
-        .on('click', () => { S.alvo = p.id; renderPontos(); atualizarStatus(); mudou(); })
+      marcadores[p.id] = L.marker([p.lat, p.lng], {icon: iconePonto(p), draggable: true, autoPan: true, zIndexOffset: p.id === S.alvo ? 1000 : 0})
+        .on('click', () => {   // tocar no marcador: seleciona o talhão dele e mostra o cartão do ponto
+          S.alvo = p.id;
+          if(p.talhao && p.talhao !== S.sel){ S.sel = p.talhao; renderSelect(); redesenharTudo(false); renderAjuste(); }
+          renderPontos(); atualizarStatus(); mudou(); mostrarCartao(p.id);
+        })
         .on('dragend', e => {   // segurar e arrastar o marcador muda o lugar do ponto
           const ll = e.target.getLatLng();
           p.lat = +ll.lat.toFixed(7); p.lng = +ll.lng.toFixed(7);
@@ -4828,7 +5300,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
   function renderSelect(){
     const sel = $('mpSelTalhao');
     if(!S.talhoes.length){ sel.innerHTML = '<option value="">— carregue o KML —</option>'; return; }
-    sel.innerHTML = S.talhoes.map(t => `<option value="${esc(t.nome)}"${t.nome === S.sel ? ' selected' : ''}>${esc(t.nome)}${S.ndvi[t.nome] ? ' · NDVI' + (S.ndvi[t.nome].nuvem > LIMITE_NUVEM ? ' ⚠ nuvem' : '') : ''}</option>`).join('');
+    sel.innerHTML = `<option value=""${S.sel ? '' : ' selected'}>— Nenhum (ver todos) —</option>` + S.talhoes.map(t => `<option value="${esc(t.nome)}"${t.nome === S.sel ? ' selected' : ''}>${esc(t.nome)}${S.ndvi[t.nome] ? ' · NDVI' + (S.ndvi[t.nome].nuvem > LIMITE_NUVEM ? ' ⚠ nuvem' : '') : ''}</option>`).join('');
   }
   $('mpSelTalhao').addEventListener('change', e => { S.sel = e.target.value; redesenharTudo(true); renderAjuste(); renderPontos(); mudou(); });
 
@@ -4843,10 +5315,11 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
       const ov = overlayDoKml(doc, arquivos);
       if(!novos.length && !ov) throw new Error('nenhum contorno de talhão encontrado');
       novos.forEach(n => { const i = S.talhoes.findIndex(t => norm(t.nome) === norm(n.nome)); if(i >= 0) S.talhoes[i] = n; else S.talhoes.push(n); });
-      if(novos.length && !talhaoSel()) S.sel = novos[0].nome;
+      if(S.sel && !talhaoSel()) S.sel = '';
+      if(ov && !S.sel && novos.length) S.sel = novos[0].nome;
       if(ov && S.sel){ S.ndvi[S.sel] = ov; }
       renderSelect(); redesenharTudo(true); renderAjuste(); renderPontos(); mudou();
-      toast(novos.length + ' talhão(ões) carregado(s)' + (ov ? ' + imagem' : '') + '. Escolha o talhão na lista.', 3000);
+      toast(novos.length + ' talhão(ões) carregado(s)' + (ov ? ' + imagem' : '') + '. Toque num talhão no mapa para selecionar.', 3000);
     }catch(err){ toast('Não consegui ler o arquivo: ' + err.message, 4000); }
   });
 
@@ -4874,10 +5347,11 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
   $('mpBtnNdviS2').addEventListener('click', () => { if(!S.talhoes.length){ toast('Carregue o KML dos talhões primeiro.'); return; } $('mpInputNdviS2').click(); });
   async function receberSentinel(files){
     if(!S.talhoes.length){ toast('Carregue o KML dos talhões primeiro.'); return; }
-    toast('Lendo as imagens do Sentinel-2...', 2000);
+    processando('Lendo as imagens do Sentinel-2...'); await umQuadro();
     try{
       aplicarCenas(await lerCenas(files));
     }catch(err){ toast('Não consegui ler o Sentinel-2: ' + err.message, 6000); }
+    finally{ fimProcessando(); }
   }
   // aplica uma ou mais cenas nos talhões e avisa o resultado; devolve quantos talhões receberam imagem
   function aplicarCenas(cenas){
@@ -4887,22 +5361,22 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
       const feitos = Object.keys(res).filter(n => !res[n].semImagem);
       const cobertos = Object.keys(res).filter(n => res[n].semImagem);
       if(!feitos.length){ toast(cobertos.length ? 'Nesta imagem os talhões estão cobertos de nuvem: ' + cobertos.join(', ') + '. Escolha outra data.' : 'A imagem não cobre nenhum talhão do KML. Confira se baixou a área certa.', 7000); return 0; }
-      if(!feitos.includes(S.sel)) S.sel = feitos[0];
+      if(S.sel && !feitos.includes(S.sel)) S.sel = feitos[0];
       const o = S.ndvi[feitos[0]];
       const faltam = ORDEM_CAMADAS.filter(k => !o.camadas[k]).map(k => CAMADAS[k].curto);
       const nuv = feitos.map(n => n + (res[n].nuvem == null ? '' : ' (' + res[n].nuvem + '% nuvem' + (res[n].nuvem > LIMITE_NUVEM ? ' ⚠' : '') + ')'));
       renderSelect(); renderAjuste(); desenharNdvi(); enquadrarSel(); renderPontos(); mudou();
-      toast('Imagem de ' + (o.data || 'Sentinel-2') + ' aplicada em ' + feitos.length + ' talhão(ões): ' + nuv.join(', ') + '.'
-        + (cobertos.length ? ' Cobertos de nuvem (não aplicada): ' + cobertos.join(', ') + '.' : '')
-        + (o.nuvem == null ? ' Sem banda SCL: confira a nuvem em True color.' : '')
-        + (faltam.length ? ' Sem ' + faltam.join(', ') + ' (faltaram bandas no download).' : ''), 8000);
+      // aviso curto; a nuvem de cada talhão aparece ao selecionar o talhão
+      toast('Imagem de ' + (o.data || 'Sentinel-2') + ' aplicada ✓ ' + feitos.length + (feitos.length > 1 ? ' talhões' : ' talhão')
+        + (cobertos.length ? ' · ' + cobertos.length + ' coberto' + (cobertos.length > 1 ? 's' : '') + ' de nuvem' : ''), 3000);
       return feitos.length;
     }
   }
 
   // ---------- imagens automáticas: Copernicus pelo intermediário (Cloudflare) ----------
   const API_CHAVE = 'sentinelcamp_api';
-  function apiCfg(){ try{ return JSON.parse(localStorage.getItem(API_CHAVE) || '{}'); }catch(_){ return {}; } }
+  const API_URL_PADRAO = 'https://sentinel-camp.plinio-pnn.workers.dev';
+  function apiCfg(){ let c = {}; try{ c = JSON.parse(localStorage.getItem(API_CHAVE) || '{}') || {}; }catch(_){} if(!c.url) c.url = API_URL_PADRAO; return c; }
   function apiSalvar(c){ try{ localStorage.setItem(API_CHAVE, JSON.stringify(c)); }catch(_){ toast('Não consegui guardar a configuração neste aparelho.'); } }
   function apiPronta(){ const c = apiCfg(); return !!(c.url && c.codigo); }
   async function api(caminho, opcoes){
@@ -4945,7 +5419,8 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     if(!apiPronta()){ $('mpAutoCfg').classList.add('show'); $('mpBtnAutoCfg').classList.add('on'); toast('Configure o intermediário primeiro (endereço e código).', 4000); return; }
     if(!navigator.onLine){ toast('Sem internet. Atualize as imagens na sede ou com 4G.'); return; }
     const bb = bboxFazenda();
-    apiStatus('Procurando imagens dos últimos 90 dias...');
+    apiStatus('');
+    processando('Procurando imagens dos últimos 90 dias...');
     $('mpAutoLista').innerHTML = '';
     try{
       const j = await (await api('/datas?bbox=' + bb.join(',') + '&dias=90')).json();
@@ -4959,24 +5434,29 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
       }).join('');
       apiStatus('Escolha a data. A nuvem mostrada é da cena inteira do satélite; depois de baixar, o app mostra a nuvem em cada talhão.', '');
     }catch(err){ apiStatus('Erro ao buscar as datas: ' + err.message, 'ruim'); }
+    finally{ fimProcessando(); }
   });
   $('mpAutoLista').addEventListener('click', async e => {
     const b = e.target.closest('[data-dia]'); if(!b) return;
     const dia = b.dataset.dia;
     $('mpAutoLista').querySelectorAll('[data-dia]').forEach(x => x.disabled = true);
-    apiStatus('Baixando a imagem de ' + dia.split('-').reverse().join('/') + '...');
+    apiStatus('');
+    processando('Baixando a imagem de ' + dia.split('-').reverse().join('/') + '...');
     try{
       const r = await api('/imagem', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({bbox: bboxFazenda(), data: dia})});
       const t = lerGeoTiff(new Uint8Array(await r.arrayBuffer()));
       if(t.spp < 8) throw new Error('a imagem veio com ' + t.spp + ' bandas (esperava 8)');
       const nomes = ['B03', 'B04', 'B05', 'B08', 'B8A', 'B11', 'SCL'], bandas = {};
       const mascara = t.bandas[7];
-      nomes.forEach((n, k) => { const v = t.bandas[k]; for(let i = 0; i < v.length; i++) if(!(mascara[i] > 0)) v[i] = NaN; bandas[n] = v; });
+      if(t.spp >= 9) nomes.push('B02');   // intermediário novo manda também o azul (cor real)
+      nomes.forEach((n, k) => { const v = t.bandas[k >= 7 ? 8 : k]; for(let i = 0; i < v.length; i++) if(!(mascara[i] > 0)) v[i] = NaN; bandas[n] = v; });
       const [a, m, d] = dia.split('-');
+      $('lagartaTxt').textContent = 'Processando os talhões...'; await umQuadro();
       const n = aplicarCenas([{W: t.W, H: t.H, geo: t.geo, bandas, data: d + '/' + m + '/' + a}]);
       apiStatus(n ? 'Imagem de ' + d + '/' + m + '/' + a + ' aplicada ✓ Ela fica guardada no celular para usar offline.' : 'A imagem baixou, mas não serviu para os talhões (veja o aviso).', n ? 'ok' : 'ruim');
       if(n) $('mpAutoLista').innerHTML = '';
     }catch(err){ apiStatus('Erro ao baixar a imagem: ' + err.message, 'ruim'); }
+    fimProcessando();
     $('mpAutoLista').querySelectorAll('[data-dia]').forEach(x => x.disabled = false);
   });
   renderApiCfg();
@@ -5039,24 +5519,60 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
       r.readAsDataURL(file);
     });
   }
+  // selo com a data da imagem no canto do mapa e no título da seção
+  function atualizarBtnComparar(){
+    const o = S.ndvi[S.sel];
+    const n = o && o.fonte === 'sentinel' && o.camadas ? ORDEM_CAMADAS.filter(k => o.camadas[k]).length : 0;
+    $('mpBtnComparar').classList.toggle('hidden', n < 2 && datasDe(S.sel).length < 2);
+  }
+  function atualizarSelo(){
+    atualizarBtnComparar();
+    const nt = $('mpNomeTalhao');
+    nt.textContent = S.sel || ''; nt.classList.toggle('hidden', !S.sel);
+    let o = S.ndvi[S.sel];
+    const selo = $('mpSelo');
+    if(!S.sel){   // nenhum talhão: mostra a data se todas as imagens forem do mesmo dia
+      const ims = Object.values(S.ndvi).filter(x => x.fonte === 'sentinel' && x.data);
+      const datas = [...new Set(ims.map(x => x.data))];
+      o = datas.length === 1 ? ims[0] : null;
+    }
+    let txt = '', curto = '';
+    if(o && o.fonte === 'sentinel'){
+      const cam = CAMADAS[o.camada || 'ndvi'];
+      curto = o.data || 'Sentinel-2';
+      txt = '🛰 ' + curto + ' <small>· ' + (cam ? cam.curto : 'NDVI') + '</small>';
+    } else if(o){
+      curto = o.fonte === 'kmz' ? 'KMZ' : 'print';
+      txt = 'Imagem: ' + curto;
+    }
+    selo.innerHTML = txt; selo.classList.toggle('hidden', !txt);
+    $('mpDataTitulo').textContent = curto;
+  }
+  $('mpBtnAjMan').addEventListener('click', () => {
+    const box = $('mpAjMan'); box.classList.toggle('hidden');
+    $('mpBtnAjMan').classList.toggle('on', !box.classList.contains('hidden'));
+  });
   function renderAjuste(){
     const o = S.ndvi[S.sel];
     $('mpAjuste').classList.toggle('hidden', !o);
+    atualizarSelo();
     if(!o) return;
     $('mpOpacity').value = Math.round((o.op == null ? 0.85 : o.op) * 100);
     $('mpClip').checked = o.clip !== false;
     const s2 = o.fonte === 'sentinel';
     $('mpAjusteInfo').classList.toggle('mp-ajuda', s2);
     $('mpLegenda').classList.toggle('hidden', !s2);
-    $('mpGridAjuste').classList.toggle('hidden', s2);
+    $('mpBtnAjMan').classList.toggle('hidden', s2);
+    if(s2) $('mpAjMan').classList.add('hidden');
     if(s2){
-      const cam = o.camada || 'ndvi', C = CAMADAS[cam], fc = cam === 'fc';
+      const cam = o.camada || 'ndvi', C = CAMADAS[cam], fc = camadaRgb(cam);
       $('mpCamadas').innerHTML = o.camadas ? ORDEM_CAMADAS.map(k => `<button type="button" data-cam="${k}" class="${k === cam ? 'on' : ''}"${o.camadas[k] ? '' : ' disabled title="faltou banda no download"'}>${CAMADAS[k].curto}</button>`).join('') : '';
       $('mpLegBarra').classList.toggle('hidden', fc);
       $('mpLegMeio').textContent = fc ? '' : 'contraste dentro do talhão';
       $('mpLegMin').textContent = fc ? '' : fmtN(o.vmin); $('mpLegMax').textContent = fc ? '' : fmtN(o.vmax);
       $('mpAjusteInfo').textContent = 'Sentinel-2' + (o.data ? ' de ' + o.data : '') + ' · ' + C.titulo + ': ' + C.dica + '.'
-        + (fc ? ' Cores reforçadas dentro do talhão.' : ' Mediana do talhão: ' + fmtN(o.med) + '. Vermelho = mais baixo, verde = mais alto, dentro deste talhão.');
+        + (cam === 'tc' ? ' A nuvem aparece de verdade (branca), sem o cinza das outras camadas.' : fc ? ' Cores reforçadas dentro do talhão.' : ' Mediana do talhão: ' + fmtN(o.med) + '. Vermelho = mais baixo, verde = mais alto, dentro deste talhão.');
+      $('mpGuiaAtual').textContent = 'Agora: ' + $('mpAjusteInfo').textContent;
       $('mpNuvem').textContent = nuvemTxt(o); $('mpNuvemAjuda').textContent = nuvemAjuda(o);
       $('mpNuvem').className = 'mp-nuvem' + (o.nuvem == null ? ' aviso' : (o.nuvem > LIMITE_NUVEM ? ' ruim' : (o.nuvem > 0 ? ' aviso' : ' ok')));
       return;
@@ -5090,7 +5606,12 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
   $('mpClip').addEventListener('change', e => { const o = S.ndvi[S.sel]; if(o){ o.clip = e.target.checked; desenharNdvi(); mudou(); } });
   $('mpBtnNdviDel').addEventListener('click', () => {
     if(!S.ndvi[S.sel]) return;
-    window.__appConfirm('Remover a imagem NDVI deste talhão?', 'Remover', () => { delete S.ndvi[S.sel]; renderSelect(); renderAjuste(); desenharNdvi(); mudou(); });
+    const ant = datasDe(S.sel).filter(e => e.o !== S.ndvi[S.sel]);
+    window.__appConfirm(ant.length ? 'Remover a imagem de ' + (S.ndvi[S.sel].data || 'agora') + '? O talhão volta a mostrar a de ' + ant[0].data + '.' : 'Remover a imagem deste talhão?', 'Remover', () => {
+      delete S.ndvi[S.sel];
+      if(ant.length){ S.ndvi[S.sel] = ant[0].o; delete S.hist[S.sel][ant[0].data]; }
+      renderSelect(); renderAjuste(); desenharNdvi(); mudou();
+    });
   });
 
   // ---------- pontos ----------
@@ -5105,19 +5626,27 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     setMarcando(!marcando);
   });
   $('mpBtnFit').addEventListener('click', enquadrarSel);
+  // rola a tela até o cartão do ponto e pisca o contorno
+  function mostrarCartao(id){
+    const el = document.querySelector('#mpPontos [data-p="' + id + '"]');
+    if(!el) return;
+    el.scrollIntoView({behavior:'smooth', block:'center'});
+    el.classList.remove('pisca'); void el.offsetWidth; el.classList.add('pisca');
+  }
   function novoPonto(lat, lng){
     const talhao = talhaoDoPonto(lat, lng);
     const num = S.pontos.filter(p => p.talhao === talhao).reduce((m, p) => Math.max(m, p.num), 0) + 1;
     const p = {id: 'p_' + Math.random().toString(36).slice(2, 9), num, talhao, lat, lng, tipo:'mancha', status:'pendente', nota:''};
     S.pontos.push(p);
     S.alvo = p.id;
+    if(talhao && talhao !== S.sel){ S.sel = talhao; renderSelect(); renderAjuste(); }
     setMarcando(false);
     redesenharTudo(false); renderPontos(); atualizarStatus(); mudou();
-    toast('Ponto ' + num + ' marcado em ' + (talhao || 'área sem talhão') + '.');
+    toast('Ponto ' + num + ' marcado em ' + (talhao || 'área sem talhão') + '. Para anotar, toque no número do ponto no mapa.', 3500);
   }
   const TIPOS = {mancha:'Mancha', ref:'Referência'};
   const STATUS = {pendente:'Pendente', confirmado:'Confirmado', descartado:'Descartado'};
-  function rotuloPonto(p){ return 'Ponto ' + p.num + ' (' + TIPOS[p.tipo] + ')'; }
+  function rotuloPonto(p){ return 'Ponto ' + p.num; }
   // legenda que vai para o talhão na aba Visita: ponto, valores das camadas e pista
   function legendaPonto(p, curta){
     const v = valoresTxt(p), x = curta ? '' : pistaPonto(p);
@@ -5134,19 +5663,11 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     $('mpPontos').innerHTML = lista.sort((a, b) => a.num - b.num).map(p => {
       const d = gpsPos ? fmtDist(distM(gpsPos, [p.lat, p.lng])) + ' a ' + rumo(gpsPos, [p.lat, p.lng]) : '';
       return `<div class="mp-ponto${p.tipo === 'ref' ? ' ref' : ''}${S.alvo === p.id ? ' alvo' : ''}" data-p="${p.id}">
-        <div class="mp-ponto-top">Ponto ${p.num}
-          <select data-campo="tipo">${Object.keys(TIPOS).map(k => `<option value="${k}"${p.tipo === k ? ' selected' : ''}>${TIPOS[k]}</option>`).join('')}</select>
-          <select data-campo="status">${Object.keys(STATUS).map(k => `<option value="${k}"${p.status === k ? ' selected' : ''}>${STATUS[k]}</option>`).join('')}</select>
-          <span class="dist">${d}</span></div>
-        <div class="mp-small" style="margin:4px 0 0;">${coordTxt(p.lat, p.lng)}${(v => v ? `<span class="mp-ndvi">${v}</span>` : '')(valoresTxt(p))}${pistaPonto(p) ? `<button type="button" class="mp-pista-chip" data-q="pista_${p.id}" title="Pista (toque para ler)" aria-label="Pista">⚠</button>` : ''}</div>${(x => x ? `<div class="mp-pista mp-ajuda" id="pista_${p.id}">${esc(x)}</div>` : '')(pistaPonto(p))}
-        <textarea data-campo="nota" placeholder="O que foi visto no ponto (planta, solo, raiz...)">${esc(p.nota)}</textarea>
-        <div class="mp-acts">
-          <button type="button" data-a="ir">Ir até</button>
-          <button type="button" data-a="rota">Rota</button>
-          <button type="button" data-a="foto">Foto</button>
-          <button type="button" data-a="anotar">Anotar</button>
-          <button type="button" data-a="del" class="del">Excluir</button>
-        </div></div>`;
+        <div class="mp-ponto-top"><span class="nome">Ponto ${p.num}${S.sel ? '' : ' · ' + esc(p.talhao || 'sem talhão')}</span><span class="dist">${d}</span>
+          <button type="button" class="mp-ic" data-a="foto" title="Tirar foto do ponto" aria-label="Foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button>
+          <button type="button" class="mp-ic" data-a="del" title="Excluir ponto" aria-label="Excluir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></button>
+        </div>
+        <textarea data-campo="nota" placeholder="O que foi visto no ponto (planta, solo, raiz...)">${esc(p.nota)}</textarea></div>`;
     }).join('');
     $('mpPontos').querySelectorAll('[data-p]').forEach(card => {
       const p = S.pontos.find(x => x.id === card.dataset.p);
@@ -5172,7 +5693,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
       const tid = app().ensureTalhao(p.talhao || 'Sem talhão');
       const img = renderImagemMapa(p.talhao, p);
       app().addItem(tid, {type:'foto', dataUrl: img, caption: legendaPonto(p) + (p.nota ? '\n' + p.nota : ''), gps:{lat:p.lat, lng:p.lng, acc:null, ponto:true}, pontoId:p.id});
-      toast('Registro criado no talhão "' + (p.talhao || 'Sem talhão') + '" da aba Visita. Complete a legenda lá.', 3500);
+      toast('Registro criado no talhão "' + (p.talhao || 'Sem talhão') + '" da aba Talhões. Complete a legenda lá.', 3500);
     }
     else if(a === 'del'){
       window.__appConfirm('Excluir o ' + rotuloPonto(p) + '?', 'Excluir', () => {
@@ -5203,7 +5724,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     const wM = Math.max(30, (b.e - b.w) * mLng(lat0)), hM = Math.max(30, (b.n - b.s) * mLat);
     const s2 = S.ndvi[nomeTalhao] && S.ndvi[nomeTalhao].fonte === 'sentinel' ? S.ndvi[nomeTalhao] : null;
     // área do mapa: título em cima, escala embaixo, barra de cores à direita (Sentinel)
-    const cam = s2 ? (s2.camada || 'ndvi') : null, fc = cam === 'fc', rotCam = cam ? CAMADAS[cam].titulo : 'NDVI';
+    const cam = s2 ? (s2.camada || 'ndvi') : null, fc = camadaRgb(cam), rotCam = cam ? CAMADAS[cam].titulo : 'NDVI';
     const W = 1000, pad = 40, topo = 92, base = 64, cbW = s2 && !fc ? 130 : 0;
     const largMapa = W - 2*pad - cbW;
     const k = foco ? largMapa / Math.max(wM, hM) : Math.min(largMapa / wM, 1100 / hM);
@@ -5241,7 +5762,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     ctx.fillStyle = '#222'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
     const tit = (nomeTalhao || 'Talhão') + (foco ? ' – ' + rotuloPonto(foco) : (s2 ? ' – ' + rotCam + ' Sentinel-2' + (s2.data ? ' ' + s2.data : '') : ' – NDVI e pontos de avaliação'));
     ctx.font = '24px Arial'; ctx.fillText(tit, ox, 38);
-    if(s2){ ctx.font = '20px Arial'; ctx.fillText((fc ? 'vermelho = mais vegetação · verde-azulado = mais solo ou palha' : 'contraste dentro do talhão (' + fmtN(s2.vmin) + ' a ' + fmtN(s2.vmax) + ')') + (foco ? ' · ' + rotCam + ' ' + (s2.data || '') : '') + (s2.nuvem != null ? ' · nuvem ' + s2.nuvem + '%' : ''), ox, 68); }
+    if(s2){ ctx.font = '20px Arial'; ctx.fillText((cam === 'tc' ? 'como uma foto: nuvem branca, sombra de nuvem escura' : fc ? 'vermelho = mais vegetação · verde-azulado = mais solo ou palha' : 'contraste dentro do talhão (' + fmtN(s2.vmin) + ' a ' + fmtN(s2.vmax) + ')') + (foco ? ' · ' + rotCam + ' ' + (s2.data || '') : '') + (s2.nuvem != null ? ' · nuvem ' + s2.nuvem + '%' : ''), ox, 68); }
     // barra de cores vertical com valores
     if(s2 && !fc){
       const bx = W - cbW + 10, bw = 30, by = topo, bh = altMapa;
@@ -5264,7 +5785,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     const ey = topo + altMapa + 38;
     ctx.fillStyle = '#263634'; ctx.fillRect(pad, ey, escalaM * k, 6);
     ctx.font = '15px Arial'; ctx.textAlign = 'left'; ctx.fillText(escalaM + ' m', pad, ey - 12);
-    if(s2 && s2.nuvem > 0){ ctx.fillStyle = 'rgb(205,205,205)'; ctx.fillRect(pad + largMapa - 400, ey - 6, 16, 16); ctx.fillStyle = '#333'; ctx.textAlign = 'left'; ctx.fillText('Nuvem/sombra', pad + largMapa - 378, ey + 3); }
+    if(s2 && s2.nuvem > 0 && cam !== 'tc'){ ctx.fillStyle = 'rgb(205,205,205)'; ctx.fillRect(pad + largMapa - 400, ey - 6, 16, 16); ctx.fillStyle = '#333'; ctx.textAlign = 'left'; ctx.fillText('Nuvem/sombra', pad + largMapa - 378, ey + 3); }
     [['#c0392b', 'Mancha', pad + largMapa - 230], ['#2471a3', 'Referência', pad + largMapa - 120]].forEach(([cor, txt, x]) => {
       ctx.beginPath(); ctx.arc(x, ey + 2, 8, 0, 2*Math.PI); ctx.fillStyle = cor; ctx.fill();
       ctx.fillStyle = '#333'; ctx.fillText(txt, x + 14, ey + 3);
@@ -5277,36 +5798,100 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     const ps = S.pontos.filter(p => p.talhao === nome).sort((a, b) => a.num - b.num);
     const img = renderImagemMapa(nome, null);
     const resumo = ps.length
-      ? ps.map(p => { const v = valoresTxt(p), x = pistaPonto(p); return p.num + ') ' + TIPOS[p.tipo] + (v ? ' (' + v + ')' : '') + ' — ' + STATUS[p.status] + (p.nota ? ': ' + p.nota : '') + (x ? ' Pista: ' + x : ''); }).join('\n')
+      ? ps.map(p => { const v = valoresTxt(p), x = pistaPonto(p); return 'Ponto ' + p.num + (v ? ' (' + v + ')' : '') + (p.nota ? ': ' + p.nota : '') + (x ? ' Pista: ' + x : ''); }).join('\n')
       : 'Sem pontos marcados.';
     const tid = app().ensureTalhao(nome);
-    app().addItem(tid, {type:'foto', dataUrl: img, caption: 'Mapa ' + ((S.ndvi[nome] && S.ndvi[nome].fonte === 'sentinel') ? CAMADAS[S.ndvi[nome].camada || 'ndvi'].titulo + ' Sentinel-2' + (S.ndvi[nome].data ? ' de ' + S.ndvi[nome].data : '') : 'NDVI') + ' do talhão e pontos avaliados.\n' + resumo, mapaTalhao:true}, {topo:true, substituirMapa:true});
-    toast('Mapa colocado no início do talhão "' + nome + '" (aba Visita).', 3000);
+    app().addItem(tid, {type:'foto', dataUrl: img, caption: 'Mapa ' + ((S.ndvi[nome] && S.ndvi[nome].fonte === 'sentinel') ? CAMADAS[S.ndvi[nome].camada || 'ndvi'].titulo + ' Sentinel-2' + (S.ndvi[nome].data ? ' de ' + S.ndvi[nome].data : '') : 'NDVI') + ' do talhão e pontos avaliados.\n' + resumo, mapaTalhao:true}, {aposMapas:true});
+    const nMapas = ((app().getTalhoes().find(x => x.id === tid) || {}).items || []).filter(x => x.mapaTalhao).length;
+    toast('Mapa colocado no talhão "' + nome + '" (aba Talhões) — ' + nMapas + (nMapas > 1 ? ' mapas' : ' mapa') + ' no relatório.', 3000);
   });
 
   // ---------- GPS ----------
+  // troca o desenho dos marcadores quando muda o ponto selecionado
+  function realcarAlvo(){
+    S.pontos.forEach(p => { const m = marcadores[p.id]; if(m){ m.setIcon(iconePonto(p)); m.setZIndexOffset(p.id === S.alvo ? 1000 : 0); } });
+  }
+  // linha tracejada azul do GPS até o ponto selecionado, com a distância no meio
+  let linhaAlvo = null;
+  // seta do GPS: aponta para onde você está virado (bússola do celular) ou andando (rumo do GPS).
+  // fica verde quando aponta para o ponto selecionado (diferença até 25°)
+  let rumoBussola = null, rumoBussolaT = 0, rumoGps = null, setaPendente = false;
+  function rumoAtual(){
+    if(rumoBussola != null && Date.now() - rumoBussolaT < 3000) return rumoBussola;
+    return rumoGps;
+  }
+  function aplicarSeta(){
+    const el = gpsMk && gpsMk.getElement() && gpsMk.getElement().querySelector('.mp-gpsseta');
+    if(!el) return;
+    const h = rumoAtual();
+    el.classList.toggle('sem', h == null);
+    if(h == null){ el.style.transform = ''; el.classList.remove('certo'); return; }
+    el.style.transform = 'rotate(' + Math.round(h) + 'deg)';
+    const p = S.pontos.find(x => x.id === S.alvo);
+    let certo = false;
+    if(p && gpsPos){ const d = Math.abs(((rumoGraus(gpsPos, [p.lat, p.lng]) - h) % 360 + 540) % 360 - 180); certo = d <= 25; }
+    el.classList.toggle('certo', certo);
+  }
+  function aoGirar(e){
+    let h = null;
+    if(typeof e.webkitCompassHeading === 'number') h = e.webkitCompassHeading;               // iPhone
+    else if(e.absolute !== false && typeof e.alpha === 'number') h = 360 - e.alpha;         // Android
+    if(h == null) return;
+    const ang = (screen.orientation && typeof screen.orientation.angle === 'number') ? screen.orientation.angle : (window.orientation || 0);
+    rumoBussola = (h + ang + 360) % 360; rumoBussolaT = Date.now();
+    if(!setaPendente){ setaPendente = true; requestAnimationFrame(() => { setaPendente = false; aplicarSeta(); }); }
+  }
+  function ligarBussola(){
+    const ev = 'ondeviceorientationabsolute' in window ? 'deviceorientationabsolute' : 'deviceorientation';
+    const iniciar = () => window.addEventListener(ev, aoGirar);
+    iniciar();   // no iPhone os eventos só chegam depois da permissão abaixo
+    if(window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission === 'function')
+      DeviceOrientationEvent.requestPermission().catch(() => {});
+  }
+  function desligarBussola(){
+    window.removeEventListener('deviceorientationabsolute', aoGirar); window.removeEventListener('deviceorientation', aoGirar);
+    rumoBussola = null; rumoGps = null;
+  }
+  function atualizarLinhaAlvo(){
+    const p = S.pontos.find(x => x.id === S.alvo);
+    const canto = $('mpDistCanto');
+    if(!map || !gpsPos || !p){
+      if(linhaAlvo){ linhaAlvo.remove(); linhaAlvo = null; }
+      canto.classList.add('hidden'); aplicarSeta();
+      return;
+    }
+    const a = [gpsPos[0], gpsPos[1]], b = [p.lat, p.lng];
+    if(!linhaAlvo) linhaAlvo = L.polyline([a, b], {color:'#1e88e5', weight:3, dashArray:'8 8', opacity:.95, interactive:false}).addTo(map);
+    else linhaAlvo.setLatLngs([a, b]);
+    canto.textContent = fmtDist(distM(gpsPos, b));   // o nome do ponto já está na barra do topo
+    canto.classList.remove('hidden');
+    aplicarSeta();
+  }
   function atualizarStatus(){
+    realcarAlvo(); atualizarLinhaAlvo();
     const el = $('mpStatus');
     const p = S.pontos.find(x => x.id === S.alvo);
     const prec = gpsPos ? ' (GPS ±' + Math.round(gpsPos[2]) + ' m)' : '';
-    if(!gpsWatch){ el.innerHTML = (p ? esc(rotuloPonto(p)) + ' selecionado' : 'GPS desligado') + '<small>Toque no ◎ do mapa para ligar o GPS</small>'; return; }
+    if(!gpsWatch){ el.innerHTML = (p ? esc(rotuloPonto(p)) + ' selecionado' : 'GPS desligado') + '<small>Toque no botão de GPS do mapa para ligar</small>'; return; }
     if(!gpsPos){ el.innerHTML = 'Procurando sinal de GPS...<small>Sem internet pode levar 1 a 2 minutos. Fique em área aberta.</small>'; return; }
     if(p){
       const d = distM(gpsPos, [p.lat, p.lng]);
       el.innerHTML = esc(rotuloPonto(p)) + ': ' + fmtDist(d) + ' a ' + rumo(gpsPos, [p.lat, p.lng]) + prec + (d < 15 ? '<small>Você chegou ao ponto. Faça a avaliação e tire as fotos.</small>' : '<small>' + esc(p.talhao || '') + '</small>');
-    } else el.innerHTML = 'GPS ligado' + prec + '<small>Toque num ponto do mapa ou em "Ir até" para ver a distância</small>';
+    } else el.innerHTML = 'GPS ligado' + prec + '<small>Toque no número de um ponto no mapa para ver a distância</small>';
   }
   function ligarGps(){
     if(!navigator.geolocation){ toast('Este aparelho não oferece GPS ao navegador.'); return; }
     gpsCentrado = false;
     gpsWatch = navigator.geolocation.watchPosition(pos => {
       gpsPos = [pos.coords.latitude, pos.coords.longitude, pos.coords.accuracy, Date.now()];
+      if(typeof pos.coords.heading === 'number' && !isNaN(pos.coords.heading) && (pos.coords.speed || 0) > 0.6) rumoGps = pos.coords.heading;
       window.__gpsMapa = gpsPos;
       if(map){
         const ll = [gpsPos[0], gpsPos[1]];
         if(!gpsMk){
           gpsCirc = L.circle(ll, {radius: gpsPos[2], color:'#1e88e5', weight:1, fillOpacity:.12, interactive:false}).addTo(map);
-          gpsMk = L.marker(ll, {icon: L.divIcon({className:'', iconSize:[16,16], html:'<div class="mp-gpsdot"></div>'}), interactive:false, zIndexOffset:1000}).addTo(map);
+          gpsMk = L.marker(ll, {icon: L.divIcon({className:'', iconSize:[34,34], iconAnchor:[17,17],
+            html:'<div class="mp-gpsseta sem"><svg viewBox="0 0 24 24"><polygon class="seta" points="12 2 20 21 12 16.5 4 21"/><circle class="ponto" cx="12" cy="12" r="6" fill="#1e88e5" stroke="#fff" stroke-width="2.5"/></svg></div>'}), interactive:false, zIndexOffset:1000}).addTo(map);
         } else { gpsMk.setLatLng(ll); gpsCirc.setLatLng(ll); gpsCirc.setRadius(gpsPos[2]); }
         if(!gpsCentrado){ gpsCentrado = true; map.setView(ll, Math.max(map.getZoom(), 16)); }
       }
@@ -5316,11 +5901,13 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
       if(err.code === 1) desligarGps();
     }, {enableHighAccuracy:true, maximumAge:2000, timeout:120000});
     $('mpBtnGps').classList.add('on');
+    ligarBussola();
     atualizarStatus();
   }
   function desligarGps(){
     if(gpsWatch != null) navigator.geolocation.clearWatch(gpsWatch);
     gpsWatch = null; gpsPos = null; window.__gpsMapa = null;
+    desligarBussola();
     if(gpsMk){ gpsMk.remove(); gpsCirc.remove(); gpsMk = gpsCirc = null; }
     $('mpBtnGps').classList.remove('on');
     atualizarStatus(); atualizarDistancias();
@@ -5367,7 +5954,7 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     let zMax = 18, lista = tilesDoTalhoes(12, zMax);
     while(lista.length > 8000 && zMax > 15){ zMax--; lista = tilesDoTalhoes(12, zMax); }
     const mb = Math.max(1, Math.round(lista.length * 25 / 1024));
-    window.__appConfirm(`Baixar ${lista.length} pedaços de imagem (cerca de ${mb} MB) para usar o fundo de satélite sem internet? Use Wi-Fi.`, 'Baixar', () => baixarTiles(lista));
+    window.__appConfirm(`Mapa offline: o GPS, o contorno, a imagem do satélite e os pontos já funcionam sem internet. Isto baixa só o fundo de satélite dos talhões: ${lista.length} pedaços (cerca de ${mb} MB). Use Wi-Fi.`, 'Baixar', () => baixarTiles(lista));
   });
   async function baixarTiles(lista){
     const cache = await caches.open(TILE_CACHE);
@@ -5390,7 +5977,8 @@ function aoSalvarFoto(dataUrl, legenda, baseUrl){
     $('mpBtnBaixar').disabled = false;
     prog.textContent = falha
       ? `Baixados ${ok} de ${lista.length}. ${falha} falharam — sem internet? Tente de novo.`
-      : `Pronto: ${ok} pedaços guardados. O fundo de satélite dos talhões funciona sem internet.`;
+      : `Pronto: fundo de satélite guardado (${ok} pedaços). Funciona sem internet.`;
+    setTimeout(() => { prog.textContent = ''; }, 8000);
     try{ if(navigator.storage && navigator.storage.persist) navigator.storage.persist(); }catch(_){}
   }
 
