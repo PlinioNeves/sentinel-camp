@@ -1,4 +1,4 @@
-SENTINEL CAMP — APP PARA CELULAR (v78)
+MONITORE — APP PARA CELULAR (v79)
 ============================================
 
 ESTA PASTA É O APP. Publique TODOS os arquivos dela juntos, sem renomear nada:
@@ -23,7 +23,7 @@ INSTALAR NO CELULAR
 
 ATUALIZAR O APP DEPOIS
 1. No repositório, envie o novo index.html por cima do antigo ("Add file" > "Upload files").
-2. Em sw.js, troque a linha  const VERSAO = 'v78';  pelo número novo (ex.: 'v78').
+2. Em sw.js, troque a linha  const VERSAO = 'v79';  pelo número novo (ex.: 'v79').
 Os celulares recebem a versão nova na próxima vez que abrirem o app com internet.
 
 ANTES DE TROCAR PARA O APP INSTALADO
@@ -55,7 +55,7 @@ SENTINEL CAMP x RELATÓRIO DE CAMPO
 - São dois apps separados no mesmo GitHub. Cada um guarda as suas próprias visitas no celular.
 - Para trazer visitas do Relatório de Campo: lá, Histórico > "Exportar backup"; aqui, Histórico > "Importar backup".
 
-IMAGENS AUTOMÁTICAS (v78) — ligação direta com o Copernicus
+IMAGENS AUTOMÁTICAS (v79) — ligação direta com o Copernicus
 O app não fala direto com o Copernicus (o Copernicus bloqueia chamadas de sites).
 Por isso existe um "intermediário" gratuito na Cloudflare (arquivo sentinel-camp-worker.js).
 1. Copernicus: shapps.dataspace.copernicus.eu/dashboard > User settings > OAuth clients > Create.

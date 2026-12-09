@@ -1,6 +1,6 @@
-// Sentinel Camp — service worker (funcionamento offline e atualização automática)
+// Monitore — service worker (funcionamento offline e atualização automática)
 // Ao publicar uma versão nova, mude o número abaixo.
-const VERSAO = 'v78';
+const VERSAO = 'v79';
 const CACHE = 'sentinel-camp-' + VERSAO;
 const ARQUIVOS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png',
                   './icon-maskable-512.png', './apple-touch-icon.png', './favicon-32.png'];
@@ -11,7 +11,7 @@ self.addEventListener('install', e => {
 
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()
-    .then(nomes => Promise.all(nomes.filter(n => n.startsWith('sentinel-camp-') && n !== CACHE).map(n => caches.delete(n))))
+    .then(nomes => Promise.all(nomes.filter(n => n.startsWith('sentinel-camp-') && n !== CACHE && n !== 'sentinel-camp-tiles').map(n => caches.delete(n))))
     .then(() => self.clients.claim()));
 });
 
