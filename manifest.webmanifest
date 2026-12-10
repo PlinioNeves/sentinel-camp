@@ -1,6 +1,6 @@
 {
-  "name": "Monitore",
-  "short_name": "Monitore",
+  "name": "Analisy",
+  "short_name": "Analisy",
   "description": "Monitoramento de lavouras com imagens Sentinel-2 (NDVI, NDRE, umidade), GPS, pontos, fotos e relatório. Funciona offline.",
   "lang": "pt-BR",
   "start_url": "./",
